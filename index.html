@@ -429,6 +429,26 @@
     font-family: inherit;
   }
   .mobile-level-end-btn:hover { background: #e5e7eb; }
+  .mobile-mode-btn { font-size: 1.7rem; font-weight: 100; line-height: 1.4; color: #171a21; background: none; border: none; border-bottom: 2px dotted #9aa1ac; border-radius: 0; padding: 0 0 2px; cursor: pointer; font-family: inherit; align-self: center; max-width: 100%; }
+  .mobile-mode-btn:hover { color: #C2587F; border-bottom: 2px solid currentColor; }
+  .mobile-mode-daily.done { color: #9aa1ac; border-bottom: none; text-decoration: line-through; cursor: default; }
+  #mobileModeBox { gap: 14px; align-items: center; max-width: 320px; }
+  .streak-panel { text-align: center; margin: 14px auto 6px; }
+  .streak-num { font-size: 120px; font-weight: 800; line-height: 1; color: #171a21; }
+  .streak-label { margin-top: 6px; font-size: 1rem; color: #4b5563; }
+  .streak-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 10px; }
+  .streak-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #d1d5db; box-sizing: border-box; }
+  .streak-dot.on { background: #171a21; border-color: #171a21; }
+  .streak-dot.today { width: 22px; height: 22px; margin-top: -2px; }
+  .streak-label { font-size: 1.15rem; }
+  .free-link { display: inline-block; margin-top: 8px; font-size: 0.95rem; color: #6b7280; text-decoration: underline; cursor: pointer; }
+  .free-link:hover { color: #171a21; }
+  .streak-summary { font-size: 1rem; line-height: 1.4; color: #374151; margin: 0 auto 10px; max-width: 480px; }
+  .streak-next { font-size: 0.9rem; }
+  .result-card.small { max-width: 190px; }
+  .mobile-results-actions .result-card.small { max-width: 150px; }
+  @media (max-width: 600px), (max-height: 700px) { .streak-num { font-size: 84px; } }
+  .streak-next { font-size: 0.85rem; color: #6b7280; }
 
   .mobile-results-eval {
     font-size: 0.95rem;
@@ -847,6 +867,13 @@
   .about-email-submit-big:hover {
     background: #C2587F;
   }
+  .daily-notice { display:flex; gap:10px; align-items:flex-start; justify-content:space-between; font-size:0.9rem; line-height:1.35; color:#4b5563; background:#f3f4f6; border-radius:10px; padding:10px 12px; margin:12px auto; max-width:520px; text-align:left; }
+  .daily-notice button { background:none; border:0; font-size:1.2rem; line-height:1; color:#9ca3af; cursor:pointer; padding:0 2px; }
+  .daily-notice button:hover { color:#111; }
+  .howto-link { display:block; margin-top:18px; font-size:14px; color:#888; text-decoration:underline; text-align:center; cursor:pointer; }
+  .howto-link:hover { color:#222; }
+  .howto-line { margin-top:10px; }
+  .howto-line .howto-link { display:inline; margin:0; text-align:left; }
   .level-word {
     cursor: pointer;
     color: #171a21;
@@ -880,6 +907,7 @@
   }
   .result-card { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 400 / 520; border: 2px solid #171a21; border-radius: 18px; background: #fff; }
   .results-block { text-align: center; }
+  .daily-caption { font-size: 0.85rem; font-weight: 400; color: #6b7280; text-align: center; margin-top: 4px; }
   .results-main { display: flex; flex-direction: column; gap: 28px; align-items: center; }
   .results-side { display: flex; flex-direction: column; gap: 14px; align-items: center; width: 100%; max-width: 640px; }
   .results-side .results-actions { align-items: center; }
@@ -1154,11 +1182,17 @@
 
   <div class="mobile-level-end" id="mobileLevelEnd">
     <div class="mobile-level-end-text" id="mobileLevelEndText"></div>
-    <div class="mobile-level-end-buttons">
+    <div class="mobile-level-end-buttons" id="mobileModeBox">
+      <button class="mobile-mode-btn mobile-mode-daily" id="mobileModeDaily"></button>
+      <div class="daily-caption" id="mobileModeSub"></div>
+      <button class="mobile-mode-btn" id="mobileModeFree"></button>
+    </div>
+    <div class="mobile-level-end-buttons" id="mobileLevelsBox" style="display:none">
       <button class="mobile-level-end-btn" data-level="easy">Easy</button>
       <button class="mobile-level-end-btn" data-level="medium">Medium</button>
       <button class="mobile-level-end-btn" data-level="hard">Hard</button>
       <button class="mobile-level-end-btn" data-level="insane">Insane</button>
+      <a href="#" class="howto-link" id="mobileLevelsBack"></a>
     </div>
   </div>
 
@@ -1304,11 +1338,29 @@
       "panel.hard": "Hard · 10 rounds · rare scripts included",
       "panel.insane": "Insane · 96 rounds · 1 error you're out · no skip",
       "intro.welcome": "welcome back.",
+      "intro.welcomeNew": "welcome.",
+      "end.welcomeNew": "Welcome.",
+      "howto.link": "new here? how to play",
+      "open.daily": "daily challenge",
+      "open.daily.sub": "the same word for everyone · medium",
+      "open.done": "daily challenge",
+      "open.free": "free play",
+      "open.free.sub": "any word, you pick the level",
+      "open.new": "new",
+      "open.pick": "type 1 or 2, or click:",
+      "open.back": "‹ back",
+      "daily.summary": "you named {c} of {t} languages in “{w}”",
+      "open.next": "next in {time}",
+      "streak.first": "day 1 — your streak starts today",
+      "streak.days": "days in a row",
+      "streak.comeback": "come back tomorrow to keep it going",
+      "share.text.streak": " My streak: {s} days.",
+      "notice.daily": "new: the daily challenge. every day, one word that's the same for everyone — on medium. play today's and start your streak.",
       "intro.tutorialDone": "nice work — that was the tutorial. let's really play.",
-      "intro.choose": "choose a level to start:",
+      "intro.choose": "pick a level:",
       "intro.click": "click one, or type its number: ",
-      "end.welcome": "Welcome back. Pick a level to start playing:",
-      "end.tutorialDone": "Nice work — that was the tutorial. Let's really play. Pick a level:",
+      "end.welcome": "Welcome back.",
+      "end.tutorialDone": "Nice work — that was the tutorial.",
       playAgain: 'Play "{base}" again',
       tryDifferent: "Try a different word",
       share: "Share your result →",
@@ -1320,6 +1372,11 @@
       "share.caption": 'of the people on the planet understand you in "{word}"',
       "share.aria": "Share on {name}",
       "share.copy": "Copy text + link",
+      "daily.label": "Daily challenge #{n}",
+      "daily.streak1": "1-day streak",
+      "daily.streakN": "{n}-day streak",
+      "daily.next": "next challenge in {time}",
+      "share.text.daily": "Daily challenge #{n}: I named {c} of {t} languages on {lvl} in Lobster is Lobster — can you beat me?",
       "share.copied": "Copied!"
     },
     // palavras de avaliação extras (nenhuma no inglês: todas já são de outras línguas)
@@ -1392,11 +1449,29 @@
       "panel.hard": "Difícil · 10 rodadas · inclui escritas raras",
       "panel.insane": "Insano · 96 rodadas · 1 erro e você sai · sem pular",
       "intro.welcome": "bem-vindo de volta.",
+      "intro.welcomeNew": "bem-vindo.",
+      "end.welcomeNew": "Bem-vindo.",
+      "howto.link": "primeira vez? como jogar",
+      "open.daily": "desafio do dia",
+      "open.daily.sub": "a mesma palavra para todo mundo · nível médio",
+      "open.done": "desafio do dia",
+      "open.free": "jogo livre",
+      "open.free.sub": "palavras livres, você escolhe o nível",
+      "open.new": "novo",
+      "open.pick": "digite 1 ou 2, ou clique:",
+      "open.back": "‹ voltar",
+      "daily.summary": "você acertou {c} de {t} idiomas em “{w}”",
+      "open.next": "próximo em {time}",
+      "streak.first": "dia 1 — sua sequência começa hoje",
+      "streak.days": "dias seguidos",
+      "streak.comeback": "volte amanhã para continuar",
+      "share.text.streak": " Minha sequência: {s} dias.",
+      "notice.daily": "novo: o desafio do dia. todo dia, uma palavra igual para todo mundo, no nível médio. jogue o de hoje e comece sua sequência.",
       "intro.tutorialDone": "mandou bem — esse foi o tutorial. agora vamos jogar de verdade.",
-      "intro.choose": "escolha um nível para começar:",
+      "intro.choose": "escolha um nível:",
       "intro.click": "clique em um, ou digite o número: ",
-      "end.welcome": "Bem-vindo de volta. Escolha um nível para jogar:",
-      "end.tutorialDone": "Mandou bem — esse foi o tutorial. Agora vamos jogar de verdade. Escolha um nível:",
+      "end.welcome": "Bem-vindo de volta.",
+      "end.tutorialDone": "Mandou bem — esse foi o tutorial.",
       playAgain: 'Jogar "{base}" de novo',
       tryDifferent: "Tentar outra palavra",
       share: "Compartilhar resultado →",
@@ -1408,6 +1483,11 @@
       "share.caption": 'das pessoas do planeta entenderiam você dizendo "{word}"',
       "share.aria": "Compartilhar no {name}",
       "share.copy": "Copiar texto + link",
+      "daily.label": "Desafio do dia #{n}",
+      "daily.streak1": "sequência de 1 dia",
+      "daily.streakN": "sequência de {n} dias",
+      "daily.next": "próximo desafio em {time}",
+      "share.text.daily": "Desafio do dia #{n}: acertei {c} de {t} idiomas no nível {lvl} do Lobster is Lobster — consegue me superar?",
       "share.copied": "Copiado!"
     },
     ratingExtra: {
@@ -1583,11 +1663,29 @@
       "panel.hard": "Difícil · 10 rondas · incluye escrituras raras",
       "panel.insane": "Insano · 96 rondas · 1 error y quedas fuera · sin saltar",
       "intro.welcome": "bienvenido de nuevo.",
+      "intro.welcomeNew": "bienvenido.",
+      "end.welcomeNew": "Bienvenido.",
+      "howto.link": "¿primera vez? cómo jugar",
+      "open.daily": "desafío del día",
+      "open.daily.sub": "la misma palabra para todos · nivel medio",
+      "open.done": "desafío del día",
+      "open.free": "juego libre",
+      "open.free.sub": "palabras libres, tú eliges el nivel",
+      "open.new": "nuevo",
+      "open.pick": "escribe 1 o 2, o haz clic:",
+      "open.back": "‹ volver",
+      "daily.summary": "acertaste {c} de {t} idiomas en «{w}»",
+      "open.next": "próximo en {time}",
+      "streak.first": "día 1 — tu racha empieza hoy",
+      "streak.days": "días seguidos",
+      "streak.comeback": "vuelve mañana para seguir",
+      "share.text.streak": " Mi racha: {s} días.",
+      "notice.daily": "nuevo: el desafío del día. cada día, una palabra igual para todos, en nivel medio. juega el de hoy y empieza tu racha.",
       "intro.tutorialDone": "buen trabajo — ese fue el tutorial. ahora a jugar en serio.",
-      "intro.choose": "elige un nivel para empezar:",
+      "intro.choose": "elige un nivel:",
       "intro.click": "haz clic en uno, o escribe su número: ",
-      "end.welcome": "Bienvenido de nuevo. Elige un nivel para jugar:",
-      "end.tutorialDone": "Buen trabajo — ese fue el tutorial. Ahora a jugar en serio. Elige un nivel:",
+      "end.welcome": "Bienvenido de nuevo.",
+      "end.tutorialDone": "Buen trabajo — ese fue el tutorial.",
       playAgain: 'Jugar "{base}" otra vez',
       tryDifferent: "Probar otra palabra",
       share: "Compartir resultado →",
@@ -1599,6 +1697,11 @@
       "share.caption": 'de las personas del planeta te entenderían diciendo "{word}"',
       "share.aria": "Compartir en {name}",
       "share.copy": "Copiar texto + enlace",
+      "daily.label": "Desafío del día #{n}",
+      "daily.streak1": "racha de 1 día",
+      "daily.streakN": "racha de {n} días",
+      "daily.next": "próximo desafío en {time}",
+      "share.text.daily": "Desafío del día #{n}: acerté {c} de {t} idiomas en el nivel {lvl} de Lobster is Lobster — ¿puedes superarme?",
       "share.copied": "¡Copiado!"
     },
     ratingExtra: {
@@ -2420,15 +2523,172 @@
     father: { "Mandarin Chinese":"爸爸","Hindi":"पिता","Spanish":"padre","French":"père","Standard Arabic":"أب","Bengali":"বাবা","Portuguese":"pai","Russian":"отец","Urdu":"باپ","Indonesian":"ayah","German":"vater","Japanese":"父","Swahili":"baba","Marathi":"वडील","Telugu":"నాన్న","Turkish":"baba","Tamil":"அப்பா","Cantonese":"爸爸","Vietnamese":"cha","Filipino":"ama","Korean":"아버지","Persian":"پدر","Hausa":"uba","Javanese":"bapak","Italian":"padre","Punjabi":"ਪਿਤਾ","Gujarati":"પિતા","Amharic":"አባት","Yoruba":"bàbá","Igbo":"nna","Sindhi":"پيءُ","Nepali":"बुबा","Burmese":"အဖေ","Thai":"พ่อ","Polish":"ojciec","Ukrainian":"батько","Romanian":"tată","Dutch":"vader","Greek":"πατέρας","Zulu":"ubaba","Xhosa":"utata","Malay":"ayah","Sinhala":"තාත්තා","Khmer":"ឪពុក","Lao":"ພໍ່","Somali":"aabo","Uzbek":"ota","Azerbaijani":"ata","Kazakh":"әке","Albanian":"baba","Armenian":"հայր","Basque":"aita","Belarusian":"бацька","Bosnian":"otac","Bulgarian":"баща","Catalan":"pare","Cebuano":"amahan","Chichewa":"bambo","Corsican":"babbu","Croatian":"otac","Czech":"otec","Danish":"far","Esperanto":"patro","Estonian":"isa","Finnish":"isä","Frisian":"heit","Galician":"pai","Georgian":"მამა","Haitian Creole":"papa","Hawaiian":"makuakāne","Hebrew":"אבא","Hmong":"txiv","Hungarian":"apa","Icelandic":"faðir","Kannada":"ತಂದೆ","Kinyarwanda":"se","Kurdish":"bav","Kyrgyz":"ата","Latin":"pater","Latvian":"tēvs","Lithuanian":"tėvas","Luxembourgish":"papp","Macedonian":"татко","Malagasy":"ray","Malayalam":"അച്ഛൻ","Maltese":"missier","Maori":"matua tāne","Mongolian":"аав","Norwegian":"far","Oriya":"ବାପା","Pashto":"پلار","Samoan":"tamā","Scottish Gaelic":"athair","Serbian":"отац","Sesotho":"ntate","Shona":"baba","Slovak":"otec","Slovenian":"oče","Sundanese":"bapa" },
     star: { "Mandarin Chinese":"星星","Hindi":"तारा","Spanish":"estrella","French":"étoile","Standard Arabic":"نجمة","Bengali":"তারা","Portuguese":"estrela","Russian":"звезда","Urdu":"ستارہ","Indonesian":"bintang","German":"stern","Japanese":"星","Swahili":"nyota","Marathi":"तारा","Telugu":"నక్షత్రం","Turkish":"yıldız","Tamil":"நட்சத்திரம்","Cantonese":"星","Vietnamese":"ngôi sao","Filipino":"bituin","Korean":"별","Persian":"ستاره","Hausa":"tauraro","Javanese":"lintang","Italian":"stella","Punjabi":"ਤਾਰਾ","Gujarati":"તારો","Amharic":"ኮከብ","Yoruba":"ìràwọ̀","Igbo":"kpakpando","Sindhi":"تارو","Nepali":"तारा","Burmese":"ကြယ်","Thai":"ดาว","Polish":"gwiazda","Ukrainian":"зірка","Romanian":"stea","Dutch":"ster","Greek":"αστέρι","Zulu":"inkanyezi","Xhosa":"inkwenkwezi","Malay":"bintang","Sinhala":"තරුව","Khmer":"ផ្កាយ","Lao":"ດາວ","Somali":"xiddig","Uzbek":"yulduz","Azerbaijani":"ulduz","Kazakh":"жұлдыз","Albanian":"yll","Armenian":"աստղ","Basque":"izarra","Belarusian":"зорка","Bosnian":"zvijezda","Bulgarian":"звезда","Catalan":"estrella","Cebuano":"bituon","Chichewa":"nyenyezi","Corsican":"stella","Croatian":"zvijezda","Czech":"hvězda","Danish":"stjerne","Esperanto":"stelo","Estonian":"täht","Finnish":"tähti","Frisian":"stjer","Galician":"estrela","Georgian":"ვარსკვლავი","Haitian Creole":"zetwal","Hawaiian":"hōkū","Hebrew":"כוכב","Hmong":"hnub qub","Hungarian":"csillag","Icelandic":"stjarna","Kannada":"ನಕ್ಷತ್ರ","Kinyarwanda":"inyenyeri","Kurdish":"stêrk","Kyrgyz":"жылдыз","Latin":"stella","Latvian":"zvaigzne","Lithuanian":"žvaigždė","Luxembourgish":"stär","Macedonian":"ѕвезда","Malagasy":"kintana","Malayalam":"നക്ഷത്രം","Maltese":"stilla","Maori":"whetū","Mongolian":"од","Norwegian":"stjerne","Oriya":"ତାରା","Pashto":"ستوری","Samoan":"fetu","Scottish Gaelic":"rionnag","Serbian":"звезда","Sesotho":"naleli","Shona":"nyeredzi","Slovak":"hviezda","Slovenian":"zvezda","Sundanese":"bentang" },
     mountain: { "Mandarin Chinese":"山","Hindi":"पहाड़","Spanish":"montaña","French":"montagne","Standard Arabic":"جبل","Bengali":"পাহাড়","Portuguese":"montanha","Russian":"гора","Urdu":"پہاڑ","Indonesian":"gunung","German":"berg","Japanese":"山","Swahili":"mlima","Marathi":"डोंगर","Telugu":"పర్వతం","Turkish":"dağ","Tamil":"மலை","Cantonese":"山","Vietnamese":"núi","Filipino":"bundok","Korean":"산","Persian":"کوه","Hausa":"dutse","Javanese":"gunung","Italian":"montagna","Punjabi":"ਪਹਾੜ","Gujarati":"પર્વત","Amharic":"ተራራ","Yoruba":"òkè","Igbo":"ugwu","Sindhi":"جبل","Nepali":"पहाड","Burmese":"တောင်","Thai":"ภูเขา","Polish":"góra","Ukrainian":"гора","Romanian":"munte","Dutch":"berg","Greek":"βουνό","Zulu":"intaba","Xhosa":"intaba","Malay":"gunung","Sinhala":"කන්ද","Khmer":"ភ្នំ","Lao":"ພູເຂົາ","Somali":"buur","Uzbek":"tog'","Azerbaijani":"dağ","Kazakh":"тау","Albanian":"mal","Armenian":"լեռ","Basque":"mendia","Belarusian":"гара","Bosnian":"planina","Bulgarian":"планина","Catalan":"muntanya","Cebuano":"bukid","Chichewa":"phiri","Corsican":"monte","Croatian":"planina","Czech":"hora","Danish":"bjerg","Esperanto":"monto","Estonian":"mägi","Finnish":"vuori","Frisian":"berch","Galician":"montaña","Georgian":"მთა","Haitian Creole":"mòn","Hawaiian":"mauna","Hebrew":"הר","Hmong":"roob","Hungarian":"hegy","Icelandic":"fjall","Kannada":"ಬೆಟ್ಟ","Kinyarwanda":"umusozi","Kurdish":"çiya","Kyrgyz":"тоо","Latin":"mons","Latvian":"kalns","Lithuanian":"kalnas","Luxembourgish":"bierg","Macedonian":"планина","Malagasy":"tendrombohitra","Malayalam":"മല","Maltese":"muntanja","Maori":"maunga","Mongolian":"уул","Norwegian":"fjell","Oriya":"ପାହାଡ","Pashto":"غر","Samoan":"mauga","Scottish Gaelic":"beinn","Serbian":"планина","Sesotho":"thaba","Shona":"gomo","Slovak":"hora","Slovenian":"gora","Sundanese":"gunung" },
-    fire: { "Mandarin Chinese":"火","Hindi":"आग","Spanish":"fuego","French":"feu","Standard Arabic":"نار","Bengali":"আগুন","Portuguese":"fogo","Russian":"огонь","Urdu":"آگ","Indonesian":"api","German":"feuer","Japanese":"火","Swahili":"moto","Marathi":"आग","Telugu":"మంట","Turkish":"ateş","Tamil":"நெருப்பு","Cantonese":"火","Vietnamese":"lửa","Filipino":"apoy","Korean":"불","Persian":"آتش","Hausa":"wuta","Javanese":"geni","Italian":"fuoco","Punjabi":"ਅੱਗ","Gujarati":"આગ","Amharic":"እሳት","Yoruba":"iná","Igbo":"ọkụ","Sindhi":"باھ","Nepali":"आगो","Burmese":"မီး","Thai":"ไฟ","Polish":"ogień","Ukrainian":"вогонь","Romanian":"foc","Dutch":"vuur","Greek":"φωτιά","Zulu":"umlilo","Xhosa":"umlilo","Malay":"api","Sinhala":"ගිනි","Khmer":"ភ្លើង","Lao":"ໄຟ","Somali":"dab","Uzbek":"olov","Azerbaijani":"od","Kazakh":"от","Albanian":"zjarr","Armenian":"կրակ","Basque":"sua","Belarusian":"агонь","Bosnian":"vatra","Bulgarian":"огън","Catalan":"foc","Cebuano":"kalayo","Chichewa":"moto","Corsican":"focu","Croatian":"vatra","Czech":"oheň","Danish":"ild","Esperanto":"fajro","Estonian":"tuli","Finnish":"tuli","Frisian":"fjoer","Galician":"lume","Georgian":"ცეცხლი","Haitian Creole":"dife","Hawaiian":"ahi","Hebrew":"אש","Hmong":"taws","Hungarian":"tűz","Icelandic":"eldur","Kannada":"ಬೆಂಕಿ","Kinyarwanda":"umuriro","Kurdish":"agir","Kyrgyz":"от","Latin":"ignis","Latvian":"uguns","Lithuanian":"ugnis","Luxembourgish":"feier","Macedonian":"оган","Malagasy":"afo","Malayalam":"തീ","Maltese":"nar","Maori":"ahi","Mongolian":"гал","Norwegian":"ild","Oriya":"ନିଆଁ","Pashto":"اور","Samoan":"afi","Scottish Gaelic":"teine","Serbian":"ватра","Sesotho":"mollo","Shona":"moto","Slovak":"oheň","Slovenian":"ogenj","Sundanese":"seuneu" }
+    fire: { "Mandarin Chinese":"火","Hindi":"आग","Spanish":"fuego","French":"feu","Standard Arabic":"نار","Bengali":"আগুন","Portuguese":"fogo","Russian":"огонь","Urdu":"آگ","Indonesian":"api","German":"feuer","Japanese":"火","Swahili":"moto","Marathi":"आग","Telugu":"మంట","Turkish":"ateş","Tamil":"நெருப்பு","Cantonese":"火","Vietnamese":"lửa","Filipino":"apoy","Korean":"불","Persian":"آتش","Hausa":"wuta","Javanese":"geni","Italian":"fuoco","Punjabi":"ਅੱਗ","Gujarati":"આગ","Amharic":"እሳት","Yoruba":"iná","Igbo":"ọkụ","Sindhi":"باھ","Nepali":"आगो","Burmese":"မီး","Thai":"ไฟ","Polish":"ogień","Ukrainian":"вогонь","Romanian":"foc","Dutch":"vuur","Greek":"φωτιά","Zulu":"umlilo","Xhosa":"umlilo","Malay":"api","Sinhala":"ගිනි","Khmer":"ភ្លើង","Lao":"ໄຟ","Somali":"dab","Uzbek":"olov","Azerbaijani":"od","Kazakh":"от","Albanian":"zjarr","Armenian":"կրակ","Basque":"sua","Belarusian":"агонь","Bosnian":"vatra","Bulgarian":"огън","Catalan":"foc","Cebuano":"kalayo","Chichewa":"moto","Corsican":"focu","Croatian":"vatra","Czech":"oheň","Danish":"ild","Esperanto":"fajro","Estonian":"tuli","Finnish":"tuli","Frisian":"fjoer","Galician":"lume","Georgian":"ცეცხლი","Haitian Creole":"dife","Hawaiian":"ahi","Hebrew":"אש","Hmong":"taws","Hungarian":"tűz","Icelandic":"eldur","Kannada":"ಬೆಂಕಿ","Kinyarwanda":"umuriro","Kurdish":"agir","Kyrgyz":"от","Latin":"ignis","Latvian":"uguns","Lithuanian":"ugnis","Luxembourgish":"feier","Macedonian":"оган","Malagasy":"afo","Malayalam":"തീ","Maltese":"nar","Maori":"ahi","Mongolian":"гал","Norwegian":"ild","Oriya":"ନିଆଁ","Pashto":"اور","Samoan":"afi","Scottish Gaelic":"teine","Serbian":"ватра","Sesotho":"mollo","Shona":"moto","Slovak":"oheň","Slovenian":"ogenj","Sundanese":"seuneu" },
+    moon: {"Mandarin Chinese":"月亮","Hindi":"चाँद","Spanish":"luna","French":"lune","Standard Arabic":"قمر","Bengali":"চাঁদ","Portuguese":"lua","Russian":"луна","Urdu":"چاند","Indonesian":"bulan","German":"mond","Japanese":"月","Swahili":"mwezi","Marathi":"चंद्र","Telugu":"చంద్రుడు","Turkish":"ay","Tamil":"நிலா","Cantonese":"月亮","Vietnamese":"mặt trăng","Filipino":"buwan","Korean":"달","Persian":"ماه","Hausa":"wata","Javanese":"rembulan","Italian":"luna","Punjabi":"ਚੰਨ","Gujarati":"ચંદ્ર","Amharic":"ጨረቃ","Yoruba":"òṣùpá","Igbo":"ọnwa","Sindhi":"چنڊ","Nepali":"चन्द्रमा","Burmese":"လ","Thai":"พระจันทร์","Polish":"księżyc","Ukrainian":"місяць","Romanian":"lună","Dutch":"maan","Greek":"φεγγάρι","Zulu":"inyanga","Xhosa":"inyanga","Malay":"bulan","Sinhala":"සඳ","Khmer":"ព្រះចន្ទ","Lao":"ດວງຈັນ","Somali":"dayax","Uzbek":"oy","Azerbaijani":"ay","Kazakh":"ай","Albanian":"hëna","Armenian":"լուսին","Basque":"ilargia","Belarusian":"месяц","Bosnian":"mjesec","Bulgarian":"луна","Catalan":"lluna","Cebuano":"bulan","Chichewa":"mwezi","Corsican":"luna","Croatian":"mjesec","Czech":"měsíc","Danish":"måne","Esperanto":"luno","Estonian":"kuu","Finnish":"kuu","Frisian":"moanne","Galician":"lúa","Georgian":"მთვარე","Haitian Creole":"lalin","Hawaiian":"mahina","Hebrew":"ירח","Hmong":"hli","Hungarian":"hold","Icelandic":"tungl","Kannada":"ಚಂದ್ರ","Kinyarwanda":"ukwezi","Kurdish":"heyv","Kyrgyz":"ай","Latin":"luna","Latvian":"mēness","Lithuanian":"mėnulis","Luxembourgish":"mound","Macedonian":"месечина","Malagasy":"volana","Malayalam":"ചന്ദ്രൻ","Maltese":"qamar","Maori":"marama","Mongolian":"сар","Norwegian":"måne","Oriya":"ଚନ୍ଦ୍ର","Pashto":"سپوږمۍ","Samoan":"masina","Scottish Gaelic":"gealach","Serbian":"месец","Sesotho":"khoeli","Shona":"mwedzi","Slovak":"mesiac","Slovenian":"luna","Sundanese":"bulan"},
+    sea: {"Mandarin Chinese":"海","Hindi":"समुद्र","Spanish":"mar","French":"mer","Standard Arabic":"بحر","Bengali":"সমুদ্র","Portuguese":"mar","Russian":"море","Urdu":"سمندر","Indonesian":"laut","German":"meer","Japanese":"海","Swahili":"bahari","Marathi":"समुद्र","Telugu":"సముద్రం","Turkish":"deniz","Tamil":"கடல்","Cantonese":"海","Vietnamese":"biển","Filipino":"dagat","Korean":"바다","Persian":"دریا","Hausa":"teku","Javanese":"segara","Italian":"mare","Punjabi":"ਸਮੁੰਦਰ","Gujarati":"સમુદ્ર","Amharic":"ባሕር","Yoruba":"òkun","Igbo":"osimiri","Sindhi":"سمنڊ","Nepali":"समुद्र","Burmese":"ပင်လယ်","Thai":"ทะเล","Polish":"morze","Ukrainian":"море","Romanian":"mare","Dutch":"zee","Greek":"θάλασσα","Zulu":"ulwandle","Xhosa":"ulwandle","Malay":"laut","Sinhala":"මුහුද","Khmer":"សមុទ្រ","Lao":"ທະເລ","Somali":"badda","Uzbek":"dengiz","Azerbaijani":"dəniz","Kazakh":"теңіз","Albanian":"det","Armenian":"ծով","Basque":"itsasoa","Belarusian":"мора","Bosnian":"more","Bulgarian":"море","Catalan":"mar","Cebuano":"dagat","Chichewa":"nyanja","Corsican":"mare","Croatian":"more","Czech":"moře","Danish":"hav","Esperanto":"maro","Estonian":"meri","Finnish":"meri","Frisian":"see","Galician":"mar","Georgian":"ზღვა","Haitian Creole":"lanmè","Hawaiian":"kai","Hebrew":"ים","Hmong":"hiav txwv","Hungarian":"tenger","Icelandic":"haf","Kannada":"ಸಮುದ್ರ","Kinyarwanda":"inyanja","Kurdish":"derya","Kyrgyz":"деңиз","Latin":"mare","Latvian":"jūra","Lithuanian":"jūra","Luxembourgish":"mier","Macedonian":"море","Malagasy":"ranomasina","Malayalam":"കടൽ","Maltese":"baħar","Maori":"moana","Mongolian":"далай","Norwegian":"hav","Oriya":"ସମୁଦ୍ର","Pashto":"سمندر","Samoan":"sami","Scottish Gaelic":"cuan","Serbian":"море","Sesotho":"leoatle","Shona":"gungwa","Slovak":"more","Slovenian":"morje","Sundanese":"laut"},
+    rain: {"Mandarin Chinese":"雨","Hindi":"बारिश","Spanish":"lluvia","French":"pluie","Standard Arabic":"مطر","Bengali":"বৃষ্টি","Portuguese":"chuva","Russian":"дождь","Urdu":"بارش","Indonesian":"hujan","German":"regen","Japanese":"雨","Swahili":"mvua","Marathi":"पाऊस","Telugu":"వర్షం","Turkish":"yağmur","Tamil":"மழை","Cantonese":"雨","Vietnamese":"mưa","Filipino":"ulan","Korean":"비","Persian":"باران","Hausa":"ruwan sama","Javanese":"udan","Italian":"pioggia","Punjabi":"ਮੀਂਹ","Gujarati":"વરસાદ","Amharic":"ዝናብ","Yoruba":"òjò","Igbo":"mmiri ozuzo","Sindhi":"مينهن","Nepali":"वर्षा","Burmese":"မိုး","Thai":"ฝน","Polish":"deszcz","Ukrainian":"дощ","Romanian":"ploaie","Dutch":"regen","Greek":"βροχή","Zulu":"imvula","Xhosa":"imvula","Malay":"hujan","Sinhala":"වැස්ස","Khmer":"ភ្លៀង","Lao":"ຝົນ","Somali":"roob","Uzbek":"yomg'ir","Azerbaijani":"yağış","Kazakh":"жаңбыр","Albanian":"shi","Armenian":"անձրև","Basque":"euria","Belarusian":"дождж","Bosnian":"kiša","Bulgarian":"дъжд","Catalan":"pluja","Cebuano":"ulan","Chichewa":"mvula","Corsican":"pioggia","Croatian":"kiša","Czech":"déšť","Danish":"regn","Esperanto":"pluvo","Estonian":"vihm","Finnish":"sade","Frisian":"rein","Galician":"chuvia","Georgian":"წვიმა","Haitian Creole":"lapli","Hawaiian":"ua","Hebrew":"גשם","Hmong":"nag los","Hungarian":"eső","Icelandic":"rigning","Kannada":"ಮಳೆ","Kinyarwanda":"imvura","Kurdish":"baran","Kyrgyz":"жамгыр","Latin":"pluvia","Latvian":"lietus","Lithuanian":"lietus","Luxembourgish":"reen","Macedonian":"дожд","Malagasy":"orana","Malayalam":"മഴ","Maltese":"xita","Maori":"ua","Mongolian":"бороо","Norwegian":"regn","Oriya":"ବର୍ଷା","Pashto":"باران","Samoan":"timu","Scottish Gaelic":"uisge","Serbian":"киша","Sesotho":"pula","Shona":"mvura","Slovak":"dážď","Slovenian":"dež","Sundanese":"hujan"},
+    flower: {"Mandarin Chinese":"花","Hindi":"फूल","Spanish":"flor","French":"fleur","Standard Arabic":"زهرة","Bengali":"ফুল","Portuguese":"flor","Russian":"цветок","Urdu":"پھول","Indonesian":"bunga","German":"blume","Japanese":"花","Swahili":"ua","Marathi":"फूल","Telugu":"పువ్వు","Turkish":"çiçek","Tamil":"பூ","Cantonese":"花","Vietnamese":"hoa","Filipino":"bulaklak","Korean":"꽃","Persian":"گل","Hausa":"fure","Javanese":"kembang","Italian":"fiore","Punjabi":"ਫੁੱਲ","Gujarati":"ફૂલ","Amharic":"አበባ","Yoruba":"òdòdó","Igbo":"ifuru","Sindhi":"گل","Nepali":"फूल","Burmese":"ပန်း","Thai":"ดอกไม้","Polish":"kwiat","Ukrainian":"квітка","Romanian":"floare","Dutch":"bloem","Greek":"λουλούδι","Zulu":"imbali","Xhosa":"intyatyambo","Malay":"bunga","Sinhala":"මල","Khmer":"ផ្កា","Lao":"ດອກໄມ້","Somali":"ubax","Uzbek":"gul","Azerbaijani":"çiçək","Kazakh":"гүл","Albanian":"lule","Armenian":"ծաղիկ","Basque":"lorea","Belarusian":"кветка","Bosnian":"cvijet","Bulgarian":"цвете","Catalan":"flor","Cebuano":"bulak","Chichewa":"duwa","Corsican":"fiore","Croatian":"cvijet","Czech":"květina","Danish":"blomst","Esperanto":"floro","Estonian":"lill","Finnish":"kukka","Frisian":"blom","Galician":"flor","Georgian":"ყვავილი","Haitian Creole":"flè","Hawaiian":"pua","Hebrew":"פרח","Hmong":"paj","Hungarian":"virág","Icelandic":"blóm","Kannada":"ಹೂವು","Kinyarwanda":"ururabo","Kurdish":"gul","Kyrgyz":"гүл","Latin":"flos","Latvian":"zieds","Lithuanian":"gėlė","Luxembourgish":"blumm","Macedonian":"цвет","Malagasy":"voninkazo","Malayalam":"പൂവ്","Maltese":"fjura","Maori":"puawai","Mongolian":"цэцэг","Norwegian":"blomst","Oriya":"ଫୁଲ","Pashto":"ګل","Samoan":"fugalaau","Scottish Gaelic":"flùr","Serbian":"цвет","Sesotho":"palesa","Shona":"ruva","Slovak":"kvet","Slovenian":"cvet","Sundanese":"kembang"},
+    night: {"Mandarin Chinese":"夜晚","Hindi":"रात","Spanish":"noche","French":"nuit","Standard Arabic":"ليل","Bengali":"রাত","Portuguese":"noite","Russian":"ночь","Urdu":"رات","Indonesian":"malam","German":"nacht","Japanese":"夜","Swahili":"usiku","Marathi":"रात्र","Telugu":"రాత్రి","Turkish":"gece","Tamil":"இரவு","Cantonese":"夜晚","Vietnamese":"đêm","Filipino":"gabi","Korean":"밤","Persian":"شب","Hausa":"dare","Javanese":"wengi","Italian":"notte","Punjabi":"ਰਾਤ","Gujarati":"રાત","Amharic":"ሌሊት","Yoruba":"òru","Igbo":"abalị","Sindhi":"رات","Nepali":"रात","Burmese":"ညဉ့်","Thai":"กลางคืน","Polish":"noc","Ukrainian":"ніч","Romanian":"noapte","Dutch":"nacht","Greek":"νύχτα","Zulu":"ubusuku","Xhosa":"ubusuku","Malay":"malam","Sinhala":"රාත්‍රිය","Khmer":"យប់","Lao":"ກາງຄືນ","Somali":"habeen","Uzbek":"tun","Azerbaijani":"gecə","Kazakh":"түн","Albanian":"natë","Armenian":"գիշեր","Basque":"gaua","Belarusian":"ноч","Bosnian":"noć","Bulgarian":"нощ","Catalan":"nit","Cebuano":"gabii","Chichewa":"usiku","Corsican":"notte","Croatian":"noć","Czech":"noc","Danish":"nat","Esperanto":"nokto","Estonian":"öö","Finnish":"yö","Frisian":"nacht","Galician":"noite","Georgian":"ღამე","Haitian Creole":"nwit","Hawaiian":"pō","Hebrew":"לילה","Hmong":"hmo ntuj","Hungarian":"éjszaka","Icelandic":"nótt","Kannada":"ರಾತ್ರಿ","Kinyarwanda":"ijoro","Kurdish":"şev","Kyrgyz":"түн","Latin":"nox","Latvian":"nakts","Lithuanian":"naktis","Luxembourgish":"nuecht","Macedonian":"ноќ","Malagasy":"alina","Malayalam":"രാത്രി","Maltese":"lejl","Maori":"pō","Mongolian":"шөнө","Norwegian":"natt","Oriya":"ରାତି","Pashto":"شپه","Samoan":"po","Scottish Gaelic":"oidhche","Serbian":"ноћ","Sesotho":"bosiu","Shona":"usiku","Slovak":"noc","Slovenian":"noč","Sundanese":"peuting"},
+    egg: {"Mandarin Chinese":"蛋","Hindi":"अंडा","Spanish":"huevo","French":"œuf","Standard Arabic":"بيضة","Bengali":"ডিম","Portuguese":"ovo","Russian":"яйцо","Urdu":"انڈا","Indonesian":"telur","German":"ei","Japanese":"卵","Swahili":"yai","Marathi":"अंडे","Telugu":"గుడ్డు","Turkish":"yumurta","Tamil":"முட்டை","Cantonese":"蛋","Vietnamese":"trứng","Filipino":"itlog","Korean":"계란","Persian":"تخم‌مرغ","Hausa":"kwai","Javanese":"endhog","Italian":"uovo","Punjabi":"ਆਂਡਾ","Gujarati":"ઈંડું","Amharic":"እንቁላል","Yoruba":"ẹyin","Igbo":"akwa","Sindhi":"آنو","Nepali":"अण्डा","Burmese":"ဥ","Thai":"ไข่","Polish":"jajko","Ukrainian":"яйце","Romanian":"ou","Dutch":"ei","Greek":"αυγό","Zulu":"iqanda","Xhosa":"iqanda","Malay":"telur","Sinhala":"බිත්තරය","Khmer":"ពងមាន់","Lao":"ໄຂ່","Somali":"ukun","Uzbek":"tuxum","Azerbaijani":"yumurta","Kazakh":"жұмыртқа","Albanian":"vezë","Armenian":"ձու","Basque":"arrautza","Belarusian":"яйка","Bosnian":"jaje","Bulgarian":"яйце","Catalan":"ou","Cebuano":"itlog","Chichewa":"dzira","Corsican":"ovu","Croatian":"jaje","Czech":"vejce","Danish":"æg","Esperanto":"ovo","Estonian":"muna","Finnish":"muna","Frisian":"aai","Galician":"ovo","Georgian":"კვერცხი","Haitian Creole":"ze","Hawaiian":"hua manu","Hebrew":"ביצה","Hmong":"qe","Hungarian":"tojás","Icelandic":"egg","Kannada":"ಮೊಟ್ಟೆ","Kinyarwanda":"igi","Kurdish":"hêk","Kyrgyz":"жумуртка","Latin":"ovum","Latvian":"ola","Lithuanian":"kiaušinis","Luxembourgish":"ee","Macedonian":"јајце","Malagasy":"atody","Malayalam":"മുട്ട","Maltese":"bajda","Maori":"hua","Mongolian":"өндөг","Norwegian":"egg","Oriya":"ଅଣ୍ଡା","Pashto":"هګۍ","Samoan":"fuamoa","Scottish Gaelic":"ugh","Serbian":"јаје","Sesotho":"lehe","Shona":"zai","Slovak":"vajce","Slovenian":"jajce","Sundanese":"endog"},
+    rice: {"Mandarin Chinese":"米饭","Hindi":"चावल","Spanish":"arroz","French":"riz","Standard Arabic":"أرز","Bengali":"ভাত","Portuguese":"arroz","Russian":"рис","Urdu":"چاول","Indonesian":"nasi","German":"reis","Japanese":"米","Swahili":"mchele","Marathi":"तांदूळ","Telugu":"బియ్యం","Turkish":"pirinç","Tamil":"அரிசி","Cantonese":"飯","Vietnamese":"gạo","Filipino":"bigas","Korean":"쌀","Persian":"برنج","Hausa":"shinkafa","Javanese":"sega","Italian":"riso","Punjabi":"ਚਾਵਲ","Gujarati":"ચોખા","Amharic":"ሩዝ","Yoruba":"ìrẹsì","Igbo":"osikapa","Sindhi":"چانور","Nepali":"चामल","Burmese":"ထမင်း","Thai":"ข้าว","Polish":"ryż","Ukrainian":"рис","Romanian":"orez","Dutch":"rijst","Greek":"ρύζι","Zulu":"ilayisi","Xhosa":"irayisi","Malay":"nasi","Sinhala":"සහල්","Khmer":"បាយ","Lao":"ເຂົ້າ","Somali":"bariis","Uzbek":"guruch","Azerbaijani":"düyü","Kazakh":"күріш","Albanian":"oriz","Armenian":"բրինձ","Basque":"arroza","Belarusian":"рыс","Bosnian":"riža","Bulgarian":"ориз","Catalan":"arròs","Cebuano":"bugas","Chichewa":"mpunga","Corsican":"risu","Croatian":"riža","Czech":"rýže","Danish":"ris","Esperanto":"rizo","Estonian":"riis","Finnish":"riisi","Frisian":"rys","Galician":"arroz","Georgian":"ბრინჯი","Haitian Creole":"diri","Hawaiian":"laiki","Hebrew":"אורז","Hmong":"mov","Hungarian":"rizs","Icelandic":"hrísgrjón","Kannada":"ಅಕ್ಕಿ","Kinyarwanda":"umuceri","Kurdish":"brinc","Kyrgyz":"күрүч","Latin":"oryza","Latvian":"rīsi","Lithuanian":"ryžiai","Luxembourgish":"räis","Macedonian":"ориз","Malagasy":"vary","Malayalam":"അരി","Maltese":"ross","Maori":"raihi","Mongolian":"будаа","Norwegian":"ris","Oriya":"ଚାଉଳ","Pashto":"وريژې","Samoan":"araisa","Scottish Gaelic":"rus","Serbian":"пиринач","Sesotho":"raese","Shona":"mupunga","Slovak":"ryža","Slovenian":"riž","Sundanese":"sangu"},
+    salt: {"Mandarin Chinese":"盐","Hindi":"नमक","Spanish":"sal","French":"sel","Standard Arabic":"ملح","Bengali":"লবণ","Portuguese":"sal","Russian":"соль","Urdu":"نمک","Indonesian":"garam","German":"salz","Japanese":"塩","Swahili":"chumvi","Marathi":"मीठ","Telugu":"ఉప్పు","Turkish":"tuz","Tamil":"உப்பு","Cantonese":"鹽","Vietnamese":"muối","Filipino":"asin","Korean":"소금","Persian":"نمک","Hausa":"gishiri","Javanese":"uyah","Italian":"sale","Punjabi":"ਲੂਣ","Gujarati":"મીઠું","Amharic":"ጨው","Yoruba":"iyọ̀","Igbo":"nnu","Sindhi":"لوڻ","Nepali":"नुन","Burmese":"ဆား","Thai":"เกลือ","Polish":"sól","Ukrainian":"сіль","Romanian":"sare","Dutch":"zout","Greek":"αλάτι","Zulu":"usawoti","Xhosa":"ityuwa","Malay":"garam","Sinhala":"ලුණු","Khmer":"អំបិល","Lao":"ເກືອ","Somali":"cusbo","Uzbek":"tuz","Azerbaijani":"duz","Kazakh":"тұз","Albanian":"kripë","Armenian":"աղ","Basque":"gatza","Belarusian":"соль","Bosnian":"sol","Bulgarian":"сол","Catalan":"sal","Cebuano":"asin","Chichewa":"mchere","Corsican":"sale","Croatian":"sol","Czech":"sůl","Danish":"salt","Esperanto":"salo","Estonian":"sool","Finnish":"suola","Frisian":"sâlt","Galician":"sal","Georgian":"მარილი","Haitian Creole":"sèl","Hawaiian":"paʻakai","Hebrew":"מלח","Hmong":"ntsev","Hungarian":"só","Icelandic":"salt","Kannada":"ಉಪ್ಪು","Kinyarwanda":"umunyu","Kurdish":"xwê","Kyrgyz":"туз","Latin":"sal","Latvian":"sāls","Lithuanian":"druska","Luxembourgish":"salz","Macedonian":"сол","Malagasy":"sira","Malayalam":"ഉപ്പ്","Maltese":"melħ","Maori":"tote","Mongolian":"давс","Norwegian":"salt","Oriya":"ଲୁଣ","Pashto":"مالګه","Samoan":"masima","Scottish Gaelic":"salann","Serbian":"со","Sesotho":"letsoai","Shona":"munyu","Slovak":"soľ","Slovenian":"sol","Sundanese":"uyah"},
+    hand: {"Mandarin Chinese":"手","Hindi":"हाथ","Spanish":"mano","French":"main","Standard Arabic":"يد","Bengali":"হাত","Portuguese":"mão","Russian":"рука","Urdu":"ہاتھ","Indonesian":"tangan","German":"hand","Japanese":"手","Swahili":"mkono","Marathi":"हात","Telugu":"చేయి","Turkish":"el","Tamil":"கை","Cantonese":"手","Vietnamese":"tay","Filipino":"kamay","Korean":"손","Persian":"دست","Hausa":"hannu","Javanese":"tangan","Italian":"mano","Punjabi":"ਹੱਥ","Gujarati":"હાથ","Amharic":"እጅ","Yoruba":"ọwọ́","Igbo":"aka","Sindhi":"هٿ","Nepali":"हात","Burmese":"လက်","Thai":"มือ","Polish":"ręka","Ukrainian":"рука","Romanian":"mână","Dutch":"hand","Greek":"χέρι","Zulu":"isandla","Xhosa":"isandla","Malay":"tangan","Sinhala":"අත","Khmer":"ដៃ","Lao":"ມື","Somali":"gacan","Uzbek":"qo'l","Azerbaijani":"əl","Kazakh":"қол","Albanian":"dorë","Armenian":"ձեռք","Basque":"eskua","Belarusian":"рука","Bosnian":"ruka","Bulgarian":"ръка","Catalan":"mà","Cebuano":"kamot","Chichewa":"dzanja","Corsican":"manu","Croatian":"ruka","Czech":"ruka","Danish":"hånd","Esperanto":"mano","Estonian":"käsi","Finnish":"käsi","Frisian":"hân","Galician":"man","Georgian":"ხელი","Haitian Creole":"men","Hawaiian":"lima","Hebrew":"יד","Hmong":"tes","Hungarian":"kéz","Icelandic":"hönd","Kannada":"ಕೈ","Kinyarwanda":"ukuboko","Kurdish":"dest","Kyrgyz":"кол","Latin":"manus","Latvian":"roka","Lithuanian":"ranka","Luxembourgish":"hand","Macedonian":"рака","Malagasy":"tanana","Malayalam":"കൈ","Maltese":"id","Maori":"ringa","Mongolian":"гар","Norwegian":"hånd","Oriya":"ହାତ","Pashto":"لاس","Samoan":"lima","Scottish Gaelic":"làmh","Serbian":"рука","Sesotho":"letsoho","Shona":"ruoko","Slovak":"ruka","Slovenian":"roka","Sundanese":"leungeun"},
+    eye: {"Mandarin Chinese":"眼睛","Hindi":"आँख","Spanish":"ojo","French":"œil","Standard Arabic":"عين","Bengali":"চোখ","Portuguese":"olho","Russian":"глаз","Urdu":"آنکھ","Indonesian":"mata","German":"auge","Japanese":"目","Swahili":"jicho","Marathi":"डोळा","Telugu":"కన్ను","Turkish":"göz","Tamil":"கண்","Cantonese":"眼","Vietnamese":"mắt","Filipino":"mata","Korean":"눈","Persian":"چشم","Hausa":"ido","Javanese":"mripat","Italian":"occhio","Punjabi":"ਅੱਖ","Gujarati":"આંખ","Amharic":"ዓይን","Yoruba":"ojú","Igbo":"anya","Sindhi":"اک","Nepali":"आँखा","Burmese":"မျက်လုံး","Thai":"ตา","Polish":"oko","Ukrainian":"око","Romanian":"ochi","Dutch":"oog","Greek":"μάτι","Zulu":"iso","Xhosa":"iliso","Malay":"mata","Sinhala":"ඇස","Khmer":"ភ្នែក","Lao":"ຕາ","Somali":"il","Uzbek":"ko'z","Azerbaijani":"göz","Kazakh":"көз","Albanian":"sy","Armenian":"աչք","Basque":"begia","Belarusian":"вока","Bosnian":"oko","Bulgarian":"око","Catalan":"ull","Cebuano":"mata","Chichewa":"diso","Corsican":"ochju","Croatian":"oko","Czech":"oko","Danish":"øje","Esperanto":"okulo","Estonian":"silm","Finnish":"silmä","Frisian":"each","Galician":"ollo","Georgian":"თვალი","Haitian Creole":"je","Hawaiian":"maka","Hebrew":"עין","Hmong":"qhov muag","Hungarian":"szem","Icelandic":"auga","Kannada":"ಕಣ್ಣು","Kinyarwanda":"ijisho","Kurdish":"çav","Kyrgyz":"көз","Latin":"oculus","Latvian":"acs","Lithuanian":"akis","Luxembourgish":"aen","Macedonian":"око","Malagasy":"maso","Malayalam":"കണ്ണ്","Maltese":"għajn","Maori":"kanohi","Mongolian":"нүд","Norwegian":"øye","Oriya":"ଆଖି","Pashto":"سترګه","Samoan":"mata","Scottish Gaelic":"sùil","Serbian":"око","Sesotho":"leihlo","Shona":"ziso","Slovak":"oko","Slovenian":"oko","Sundanese":"panon"},
+    heart: {"Mandarin Chinese":"心","Hindi":"दिल","Spanish":"corazón","French":"cœur","Standard Arabic":"قلب","Bengali":"হৃদয়","Portuguese":"coração","Russian":"сердце","Urdu":"دل","Indonesian":"hati","German":"herz","Japanese":"心","Swahili":"moyo","Marathi":"हृदय","Telugu":"గుండె","Turkish":"kalp","Tamil":"இதயம்","Cantonese":"心","Vietnamese":"tim","Filipino":"puso","Korean":"심장","Persian":"قلب","Hausa":"zuciya","Javanese":"ati","Italian":"cuore","Punjabi":"ਦਿਲ","Gujarati":"હૃદય","Amharic":"ልብ","Yoruba":"ọkàn","Igbo":"obi","Sindhi":"دل","Nepali":"मुटु","Burmese":"နှလုံး","Thai":"หัวใจ","Polish":"serce","Ukrainian":"серце","Romanian":"inimă","Dutch":"hart","Greek":"καρδιά","Zulu":"inhliziyo","Xhosa":"intliziyo","Malay":"hati","Sinhala":"හදවත","Khmer":"បេះដូង","Lao":"ຫົວໃຈ","Somali":"wadne","Uzbek":"yurak","Azerbaijani":"ürək","Kazakh":"жүрек","Albanian":"zemër","Armenian":"սիրտ","Basque":"bihotza","Belarusian":"сэрца","Bosnian":"srce","Bulgarian":"сърце","Catalan":"cor","Cebuano":"kasingkasing","Chichewa":"mtima","Corsican":"core","Croatian":"srce","Czech":"srdce","Danish":"hjerte","Esperanto":"koro","Estonian":"süda","Finnish":"sydän","Frisian":"hert","Galician":"corazón","Georgian":"გული","Haitian Creole":"kè","Hawaiian":"puʻuwai","Hebrew":"לב","Hmong":"plawv","Hungarian":"szív","Icelandic":"hjarta","Kannada":"ಹೃದಯ","Kinyarwanda":"umutima","Kurdish":"dil","Kyrgyz":"жүрөк","Latin":"cor","Latvian":"sirds","Lithuanian":"širdis","Luxembourgish":"häerz","Macedonian":"срце","Malagasy":"fo","Malayalam":"ഹൃദയം","Maltese":"qalb","Maori":"manawa","Mongolian":"зүрх","Norwegian":"hjerte","Oriya":"ହୃଦୟ","Pashto":"زړه","Samoan":"fatu","Scottish Gaelic":"cridhe","Serbian":"срце","Sesotho":"pelo","Shona":"moyo","Slovak":"srdce","Slovenian":"srce","Sundanese":"haté"},
+    tooth: {"Mandarin Chinese":"牙齿","Hindi":"दाँत","Spanish":"diente","French":"dent","Standard Arabic":"سن","Bengali":"দাঁত","Portuguese":"dente","Russian":"зуб","Urdu":"دانت","Indonesian":"gigi","German":"zahn","Japanese":"歯","Swahili":"jino","Marathi":"दात","Telugu":"పన్ను","Turkish":"diş","Tamil":"பல்","Cantonese":"牙","Vietnamese":"răng","Filipino":"ngipin","Korean":"이","Persian":"دندان","Hausa":"hakori","Javanese":"untu","Italian":"dente","Punjabi":"ਦੰਦ","Gujarati":"દાંત","Amharic":"ጥርስ","Yoruba":"eyín","Igbo":"eze","Sindhi":"ڏند","Nepali":"दाँत","Burmese":"သွား","Thai":"ฟัน","Polish":"ząb","Ukrainian":"зуб","Romanian":"dinte","Dutch":"tand","Greek":"δόντι","Zulu":"izinyo","Xhosa":"izinyo","Malay":"gigi","Sinhala":"දත","Khmer":"ធ្មេញ","Lao":"ແຂ້ວ","Somali":"ilig","Uzbek":"tish","Azerbaijani":"diş","Kazakh":"тіс","Albanian":"dhëmb","Armenian":"ատամ","Basque":"hortza","Belarusian":"зуб","Bosnian":"zub","Bulgarian":"зъб","Catalan":"dent","Cebuano":"ngipon","Chichewa":"dzino","Corsican":"dente","Croatian":"zub","Czech":"zub","Danish":"tand","Esperanto":"dento","Estonian":"hammas","Finnish":"hammas","Frisian":"tosk","Galician":"dente","Georgian":"კბილი","Haitian Creole":"dan","Hawaiian":"niho","Hebrew":"שן","Hmong":"hniav","Hungarian":"fog","Icelandic":"tönn","Kannada":"ಹಲ್ಲು","Kinyarwanda":"iryinyo","Kurdish":"diran","Kyrgyz":"тиш","Latin":"dens","Latvian":"zobs","Lithuanian":"dantis","Luxembourgish":"zant","Macedonian":"заб","Malagasy":"nify","Malayalam":"പല്ല്","Maltese":"sinna","Maori":"niho","Mongolian":"шүд","Norwegian":"tann","Oriya":"ଦାନ୍ତ","Pashto":"غاښ","Samoan":"nifo","Scottish Gaelic":"fiacail","Serbian":"зуб","Sesotho":"leino","Shona":"zino","Slovak":"zub","Slovenian":"zob","Sundanese":"huntu"},
+    road: {"Mandarin Chinese":"路","Hindi":"सड़क","Spanish":"camino","French":"route","Standard Arabic":"طريق","Bengali":"রাস্তা","Portuguese":"estrada","Russian":"дорога","Urdu":"سڑک","Indonesian":"jalan","German":"straße","Japanese":"道","Swahili":"barabara","Marathi":"रस्ता","Telugu":"రోడ్డు","Turkish":"yol","Tamil":"சாலை","Cantonese":"路","Vietnamese":"đường","Filipino":"daan","Korean":"길","Persian":"جاده","Hausa":"hanya","Javanese":"dalan","Italian":"strada","Punjabi":"ਸੜਕ","Gujarati":"રસ્તો","Amharic":"መንገድ","Yoruba":"ọ̀nà","Igbo":"ụzọ","Sindhi":"رستو","Nepali":"बाटो","Burmese":"လမ်း","Thai":"ถนน","Polish":"droga","Ukrainian":"дорога","Romanian":"drum","Dutch":"weg","Greek":"δρόμος","Zulu":"indlela","Xhosa":"indlela","Malay":"jalan","Sinhala":"මාර්ගය","Khmer":"ផ្លូវ","Lao":"ຖະໜົນ","Somali":"waddo","Uzbek":"yo'l","Azerbaijani":"yol","Kazakh":"жол","Albanian":"rrugë","Armenian":"ճանապարհ","Basque":"bidea","Belarusian":"дарога","Bosnian":"put","Bulgarian":"път","Catalan":"camí","Cebuano":"dalan","Chichewa":"msewu","Corsican":"strada","Croatian":"cesta","Czech":"cesta","Danish":"vej","Esperanto":"vojo","Estonian":"tee","Finnish":"tie","Frisian":"dyk","Galician":"estrada","Georgian":"გზა","Haitian Creole":"wout","Hawaiian":"alanui","Hebrew":"דרך","Hmong":"kev","Hungarian":"út","Icelandic":"vegur","Kannada":"ರಸ್ತೆ","Kinyarwanda":"umuhanda","Kurdish":"rê","Kyrgyz":"жол","Latin":"via","Latvian":"ceļš","Lithuanian":"kelias","Luxembourgish":"strooss","Macedonian":"пат","Malagasy":"lalana","Malayalam":"റോഡ്","Maltese":"triq","Maori":"huarahi","Mongolian":"зам","Norwegian":"vei","Oriya":"ରାସ୍ତା","Pashto":"سړک","Samoan":"auala","Scottish Gaelic":"rathad","Serbian":"пут","Sesotho":"tsela","Shona":"nzira","Slovak":"cesta","Slovenian":"cesta","Sundanese":"jalan"},
+    door: {"Mandarin Chinese":"门","Hindi":"दरवाज़ा","Spanish":"puerta","French":"porte","Standard Arabic":"باب","Bengali":"দরজা","Portuguese":"porta","Russian":"дверь","Urdu":"دروازہ","Indonesian":"pintu","German":"tür","Japanese":"ドア","Swahili":"mlango","Marathi":"दार","Telugu":"తలుపు","Turkish":"kapı","Tamil":"கதவு","Cantonese":"門","Vietnamese":"cửa","Filipino":"pinto","Korean":"문","Persian":"در","Hausa":"kofa","Javanese":"lawang","Italian":"porta","Punjabi":"ਦਰਵਾਜ਼ਾ","Gujarati":"દરવાજો","Amharic":"በር","Yoruba":"ilẹ̀kùn","Igbo":"ọnụ ụzọ","Sindhi":"دروازو","Nepali":"ढोका","Burmese":"တံခါး","Thai":"ประตู","Polish":"drzwi","Ukrainian":"двері","Romanian":"ușă","Dutch":"deur","Greek":"πόρτα","Zulu":"umnyango","Xhosa":"isango","Malay":"pintu","Sinhala":"දොර","Khmer":"ទ្វារ","Lao":"ປະຕູ","Somali":"albaab","Uzbek":"eshik","Azerbaijani":"qapı","Kazakh":"есік","Albanian":"derë","Armenian":"դուռ","Basque":"atea","Belarusian":"дзверы","Bosnian":"vrata","Bulgarian":"врата","Catalan":"porta","Cebuano":"pultahan","Chichewa":"chitseko","Corsican":"porta","Croatian":"vrata","Czech":"dveře","Danish":"dør","Esperanto":"pordo","Estonian":"uks","Finnish":"ovi","Frisian":"doar","Galician":"porta","Georgian":"კარი","Haitian Creole":"pòt","Hawaiian":"puka","Hebrew":"דלת","Hmong":"qhov rooj","Hungarian":"ajtó","Icelandic":"hurð","Kannada":"ಬಾಗಿಲು","Kinyarwanda":"urugi","Kurdish":"derî","Kyrgyz":"эшик","Latin":"ianua","Latvian":"durvis","Lithuanian":"durys","Luxembourgish":"dier","Macedonian":"врата","Malagasy":"varavarana","Malayalam":"വാതിൽ","Maltese":"bieb","Maori":"tatau","Mongolian":"хаалга","Norwegian":"dør","Oriya":"ଦ୍ୱାର","Pashto":"دروازه","Samoan":"faitotoʻa","Scottish Gaelic":"doras","Serbian":"врата","Sesotho":"monyako","Shona":"musuo","Slovak":"dvere","Slovenian":"vrata","Sundanese":"panto"},
+    boat: {"Mandarin Chinese":"船","Hindi":"नाव","Spanish":"barco","French":"bateau","Standard Arabic":"قارب","Bengali":"নৌকা","Portuguese":"barco","Russian":"лодка","Urdu":"کشتی","Indonesian":"perahu","German":"boot","Japanese":"船","Swahili":"mashua","Marathi":"होडी","Telugu":"పడవ","Turkish":"tekne","Tamil":"படகு","Cantonese":"船","Vietnamese":"thuyền","Filipino":"bangka","Korean":"배","Persian":"قایق","Hausa":"jirgi","Javanese":"prau","Italian":"barca","Punjabi":"ਕਿਸ਼ਤੀ","Gujarati":"હોડી","Amharic":"ጀልባ","Yoruba":"ọkọ̀ ojú omi","Igbo":"ụgbọ mmiri","Sindhi":"ٻيڙي","Nepali":"डुङ्गा","Burmese":"လှေ","Thai":"เรือ","Polish":"łódź","Ukrainian":"човен","Romanian":"barcă","Dutch":"boot","Greek":"βάρκα","Zulu":"isikebhe","Xhosa":"isikhephe","Malay":"bot","Sinhala":"බෝට්ටුව","Khmer":"ទូក","Lao":"ເຮືອ","Somali":"doon","Uzbek":"qayiq","Azerbaijani":"qayıq","Kazakh":"қайық","Albanian":"varkë","Armenian":"նավակ","Basque":"itsasontzia","Belarusian":"лодка","Bosnian":"čamac","Bulgarian":"лодка","Catalan":"barca","Cebuano":"sakayan","Chichewa":"bwato","Corsican":"barca","Croatian":"čamac","Czech":"loď","Danish":"båd","Esperanto":"boato","Estonian":"paat","Finnish":"vene","Frisian":"boat","Galician":"barco","Georgian":"ნავი","Haitian Creole":"bato","Hawaiian":"waʻa","Hebrew":"סירה","Hmong":"nkoj","Hungarian":"csónak","Icelandic":"bátur","Kannada":"ದೋಣಿ","Kinyarwanda":"ubwato","Kurdish":"keştî","Kyrgyz":"кайык","Latin":"navis","Latvian":"laiva","Lithuanian":"valtis","Luxembourgish":"boot","Macedonian":"чамец","Malagasy":"sambo","Malayalam":"ബോട്ട്","Maltese":"dgħajsa","Maori":"waka","Mongolian":"завь","Norwegian":"båt","Oriya":"ଡଙ୍ଗା","Pashto":"کشتۍ","Samoan":"vaʻa","Scottish Gaelic":"bàta","Serbian":"чамац","Sesotho":"sekepe","Shona":"bhoti","Slovak":"čln","Slovenian":"čoln","Sundanese":"parahu"},
+    wind: {"Mandarin Chinese":"风","Hindi":"हवा","Spanish":"viento","French":"vent","Standard Arabic":"ريح","Bengali":"বাতাস","Portuguese":"vento","Russian":"ветер","Urdu":"ہوا","Indonesian":"angin","German":"wind","Japanese":"風","Swahili":"upepo","Marathi":"वारा","Telugu":"గాలి","Turkish":"rüzgar","Tamil":"காற்று","Cantonese":"風","Vietnamese":"gió","Filipino":"hangin","Korean":"바람","Persian":"باد","Hausa":"iska","Javanese":"angin","Italian":"vento","Punjabi":"ਹਵਾ","Gujarati":"પવન","Amharic":"ነፋስ","Yoruba":"afẹ́fẹ́","Igbo":"ifufe","Sindhi":"واءُ","Nepali":"हावा","Burmese":"လေ","Thai":"ลม","Polish":"wiatr","Ukrainian":"вітер","Romanian":"vânt","Dutch":"wind","Greek":"άνεμος","Zulu":"umoya","Xhosa":"umoya","Malay":"angin","Sinhala":"සුළඟ","Khmer":"ខ្យល់","Lao":"ລົມ","Somali":"dabayl","Uzbek":"shamol","Azerbaijani":"külək","Kazakh":"жел","Albanian":"erë","Armenian":"քամի","Basque":"haizea","Belarusian":"вецер","Bosnian":"vjetar","Bulgarian":"вятър","Catalan":"vent","Cebuano":"hangin","Chichewa":"mphepo","Corsican":"ventu","Croatian":"vjetar","Czech":"vítr","Danish":"vind","Esperanto":"vento","Estonian":"tuul","Finnish":"tuuli","Frisian":"wyn","Galician":"vento","Georgian":"ქარი","Haitian Creole":"van","Hawaiian":"makani","Hebrew":"רוח","Hmong":"cua","Hungarian":"szél","Icelandic":"vindur","Kannada":"ಗಾಳಿ","Kinyarwanda":"umuyaga","Kurdish":"ba","Kyrgyz":"шамал","Latin":"ventus","Latvian":"vējš","Lithuanian":"vėjas","Luxembourgish":"wand","Macedonian":"ветер","Malagasy":"rivotra","Malayalam":"കാറ്റ്","Maltese":"riħ","Maori":"hau","Mongolian":"салхи","Norwegian":"vind","Oriya":"ପବନ","Pashto":"باد","Samoan":"matagi","Scottish Gaelic":"gaoth","Serbian":"ветар","Sesotho":"moya","Shona":"mhepo","Slovak":"vietor","Slovenian":"veter","Sundanese":"angin"},
+    sky: {"Mandarin Chinese":"天空","Hindi":"आसमान","Spanish":"cielo","French":"ciel","Standard Arabic":"سماء","Bengali":"আকাশ","Portuguese":"céu","Russian":"небо","Urdu":"آسمان","Indonesian":"langit","German":"himmel","Japanese":"空","Swahili":"anga","Marathi":"आकाश","Telugu":"ఆకాశం","Turkish":"gökyüzü","Tamil":"வானம்","Cantonese":"天空","Vietnamese":"bầu trời","Filipino":"langit","Korean":"하늘","Persian":"آسمان","Hausa":"sama","Javanese":"langit","Italian":"cielo","Punjabi":"ਅਸਮਾਨ","Gujarati":"આકાશ","Amharic":"ሰማይ","Yoruba":"ọ̀run","Igbo":"eluigwe","Sindhi":"آسمان","Nepali":"आकाश","Burmese":"ကောင်းကင်","Thai":"ท้องฟ้า","Polish":"niebo","Ukrainian":"небо","Romanian":"cer","Dutch":"hemel","Greek":"ουρανός","Zulu":"isibhakabhaka","Xhosa":"isibhakabhaka","Malay":"langit","Sinhala":"අහස","Khmer":"មេឃ","Lao":"ທ້ອງຟ້າ","Somali":"cirka","Uzbek":"osmon","Azerbaijani":"səma","Kazakh":"аспан","Albanian":"qiell","Armenian":"երկինք","Basque":"zerua","Belarusian":"неба","Bosnian":"nebo","Bulgarian":"небе","Catalan":"cel","Cebuano":"langit","Chichewa":"thambo","Corsican":"celu","Croatian":"nebo","Czech":"nebe","Danish":"himmel","Esperanto":"ĉielo","Estonian":"taevas","Finnish":"taivas","Frisian":"loft","Galician":"ceo","Georgian":"ცა","Haitian Creole":"syèl","Hawaiian":"lani","Hebrew":"שמיים","Hmong":"ntuj","Hungarian":"ég","Icelandic":"himinn","Kannada":"ಆಕಾಶ","Kinyarwanda":"ijuru","Kurdish":"asman","Kyrgyz":"асман","Latin":"caelum","Latvian":"debesis","Lithuanian":"dangus","Luxembourgish":"himmel","Macedonian":"небо","Malagasy":"lanitra","Malayalam":"ആകാശം","Maltese":"sema","Maori":"rangi","Mongolian":"тэнгэр","Norwegian":"himmel","Oriya":"ଆକାଶ","Pashto":"اسمان","Samoan":"lagi","Scottish Gaelic":"speur","Serbian":"небо","Sesotho":"lehodimo","Shona":"denga","Slovak":"nebo","Slovenian":"nebo","Sundanese":"langit"},
+    stone: {"Mandarin Chinese":"石头","Hindi":"पत्थर","Spanish":"piedra","French":"pierre","Standard Arabic":"حجر","Bengali":"পাথর","Portuguese":"pedra","Russian":"камень","Urdu":"پتھر","Indonesian":"batu","German":"stein","Japanese":"石","Swahili":"jiwe","Marathi":"दगड","Telugu":"రాయి","Turkish":"taş","Tamil":"கல்","Cantonese":"石頭","Vietnamese":"đá","Filipino":"bato","Korean":"돌","Persian":"سنگ","Hausa":"dutse","Javanese":"watu","Italian":"pietra","Punjabi":"ਪੱਥਰ","Gujarati":"પથ્થર","Amharic":"ድንጋይ","Yoruba":"òkúta","Igbo":"nkume","Sindhi":"پٿر","Nepali":"ढुङ्गा","Burmese":"ကျောက်","Thai":"หิน","Polish":"kamień","Ukrainian":"камінь","Romanian":"piatră","Dutch":"steen","Greek":"πέτρα","Zulu":"itshe","Xhosa":"ilitye","Malay":"batu","Sinhala":"ගල","Khmer":"ថ្ម","Lao":"ຫີນ","Somali":"dhagax","Uzbek":"tosh","Azerbaijani":"daş","Kazakh":"тас","Albanian":"gur","Armenian":"քար","Basque":"harria","Belarusian":"камень","Bosnian":"kamen","Bulgarian":"камък","Catalan":"pedra","Cebuano":"bato","Chichewa":"mwala","Corsican":"petra","Croatian":"kamen","Czech":"kámen","Danish":"sten","Esperanto":"ŝtono","Estonian":"kivi","Finnish":"kivi","Frisian":"stien","Galician":"pedra","Georgian":"ქვა","Haitian Creole":"wòch","Hawaiian":"pōhaku","Hebrew":"אבן","Hmong":"pob zeb","Hungarian":"kő","Icelandic":"steinn","Kannada":"ಕಲ್ಲು","Kinyarwanda":"ibuye","Kurdish":"ber","Kyrgyz":"таш","Latin":"lapis","Latvian":"akmens","Lithuanian":"akmuo","Luxembourgish":"steen","Macedonian":"камен","Malagasy":"vato","Malayalam":"കല്ല്","Maltese":"ġebla","Maori":"kohatu","Mongolian":"чулуу","Norwegian":"stein","Oriya":"ପଥର","Pashto":"ډبره","Samoan":"maʻa","Scottish Gaelic":"clach","Serbian":"камен","Sesotho":"lejoe","Shona":"dombo","Slovak":"kameň","Slovenian":"kamen","Sundanese":"batu"},
+    horse: {"Mandarin Chinese":"马","Hindi":"घोड़ा","Spanish":"caballo","French":"cheval","Standard Arabic":"حصان","Bengali":"ঘোড়া","Portuguese":"cavalo","Russian":"лошадь","Urdu":"گھوڑا","Indonesian":"kuda","German":"pferd","Japanese":"馬","Swahili":"farasi","Marathi":"घोडा","Telugu":"గుర్రం","Turkish":"at","Tamil":"குதிரை","Cantonese":"馬","Vietnamese":"ngựa","Filipino":"kabayo","Korean":"말","Persian":"اسب","Hausa":"doki","Javanese":"jaran","Italian":"cavallo","Punjabi":"ਘੋੜਾ","Gujarati":"ઘોડો","Amharic":"ፈረስ","Yoruba":"ẹṣin","Igbo":"ịnyịnya","Sindhi":"گھوڙو","Nepali":"घोडा","Burmese":"မြင်း","Thai":"ม้า","Polish":"koń","Ukrainian":"кінь","Romanian":"cal","Dutch":"paard","Greek":"άλογο","Zulu":"ihhashi","Xhosa":"ihashe","Malay":"kuda","Sinhala":"අශ්වයා","Khmer":"សេះ","Lao":"ມ້າ","Somali":"faras","Uzbek":"ot","Azerbaijani":"at","Kazakh":"ат","Albanian":"kalë","Armenian":"ձի","Basque":"zaldia","Belarusian":"конь","Bosnian":"konj","Bulgarian":"кон","Catalan":"cavall","Cebuano":"kabayo","Chichewa":"kavalo","Corsican":"cavallu","Croatian":"konj","Czech":"kůň","Danish":"hest","Esperanto":"ĉevalo","Estonian":"hobune","Finnish":"hevonen","Frisian":"hynder","Galician":"cabalo","Georgian":"ცხენი","Haitian Creole":"cheval","Hawaiian":"lio","Hebrew":"סוס","Hmong":"nees","Hungarian":"ló","Icelandic":"hestur","Kannada":"ಕುದುರೆ","Kinyarwanda":"ifarashi","Kurdish":"hesp","Kyrgyz":"ат","Latin":"equus","Latvian":"zirgs","Lithuanian":"arklys","Luxembourgish":"päerd","Macedonian":"коњ","Malagasy":"soavaly","Malayalam":"കുതിര","Maltese":"żiemel","Maori":"hōiho","Mongolian":"морь","Norwegian":"hest","Oriya":"ଘୋଡ଼ା","Pashto":"اس","Samoan":"solofanua","Scottish Gaelic":"each","Serbian":"коњ","Sesotho":"pere","Shona":"bhiza","Slovak":"kôň","Slovenian":"konj","Sundanese":"kuda"},
+    tea: {"Mandarin Chinese":"茶","Hindi":"चाय","Spanish":"té","French":"thé","Standard Arabic":"شاي","Bengali":"চা","Portuguese":"chá","Russian":"чай","Urdu":"چائے","Indonesian":"teh","German":"tee","Japanese":"お茶","Swahili":"chai","Marathi":"चहा","Telugu":"టీ","Turkish":"çay","Tamil":"தேநீர்","Cantonese":"茶","Vietnamese":"trà","Filipino":"tsaa","Korean":"차","Persian":"چای","Hausa":"shayi","Javanese":"teh","Italian":"tè","Punjabi":"ਚਾਹ","Gujarati":"ચા","Amharic":"ሻይ","Yoruba":"tíì","Igbo":"tii","Sindhi":"چانهه","Nepali":"चिया","Burmese":"လက်ဖက်ရည်","Thai":"ชา","Polish":"herbata","Ukrainian":"чай","Romanian":"ceai","Dutch":"thee","Greek":"τσάι","Zulu":"itiye","Xhosa":"iti","Malay":"teh","Sinhala":"තේ","Khmer":"តែ","Lao":"ຊາ","Somali":"shaah","Uzbek":"choy","Azerbaijani":"çay","Kazakh":"шай","Albanian":"çaj","Armenian":"թեյ","Basque":"tea","Belarusian":"гарбата","Bosnian":"čaj","Bulgarian":"чай","Catalan":"te","Cebuano":"tsa","Chichewa":"tiyi","Corsican":"tè","Croatian":"čaj","Czech":"čaj","Danish":"te","Esperanto":"teo","Estonian":"tee","Finnish":"tee","Frisian":"tee","Galician":"té","Georgian":"ჩაი","Haitian Creole":"te","Hawaiian":"kī","Hebrew":"תה","Hmong":"tshuaj yej","Hungarian":"tea","Icelandic":"te","Kannada":"ಚಹಾ","Kinyarwanda":"icyayi","Kurdish":"çay","Kyrgyz":"чай","Latin":"thea","Latvian":"tēja","Lithuanian":"arbata","Luxembourgish":"téi","Macedonian":"чај","Malagasy":"dite","Malayalam":"ചായ","Maltese":"te","Maori":"tī","Mongolian":"цай","Norwegian":"te","Oriya":"ଚା","Pashto":"چای","Samoan":"lauti","Scottish Gaelic":"tì","Serbian":"чај","Sesotho":"tee","Shona":"tii","Slovak":"čaj","Slovenian":"čaj","Sundanese":"entéh"}
   };
 
-  const WORD_LIST = ["dog","cat","water","love","house","sun","book","friend","coffee","lobster","tree","fish","bird","milk","bread","mother","father","star","mountain","fire"];
+  const WORD_LIST = ["dog","cat","water","love","house","sun","book","friend","coffee","lobster","tree","fish","bird","milk","bread","mother","father","star","mountain","fire","moon","sea","rain","flower","night","egg","rice","salt","hand","eye","heart","tooth","road","door","boat","wind","sky","stone","horse","tea"];
 
   // sorteia uma palavra diferente da atual (e nunca "lobster" — reservada ao tutorial)
   function pickAnotherWord() {
     const choices = WORD_LIST.filter((w) => w !== currentWord && w !== "lobster");
     return choices[Math.floor(Math.random() * choices.length)];
+  }
+
+
+  // ---------- palavra do dia ----------
+  // mesma palavra (e mesmo sorteio de idiomas, por nível) pra todo mundo no
+  // mesmo dia UTC. O resultado de cada nível fica salvo no navegador: depois
+  // de jogar a palavra do dia num nível, esse nível passa a sortear palavras
+  // livres até o dia seguinte.
+  let rng = Math.random; // trocado por um gerador com semente só durante o sorteio da palavra do dia
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function withSeed(seed, fn) {
+    const prev = rng;
+    rng = mulberry32(seed);
+    try { return fn(); } finally { rng = prev; }
+  }
+  const DAILY_EPOCH_MS = Date.UTC(2026, 9, 19); // dia #1
+  function dailyNumber() {
+    return Math.max(1, Math.floor((Date.now() - DAILY_EPOCH_MS) / 86400000) + 1);
+  }
+  function dailyWord(n) {
+    const pool = WORD_LIST.filter((w) => w !== "lobster");
+    const cycle = Math.floor((n - 1) / pool.length);
+    const order = withSeed(cycle + 1, () => shuffle([...pool]));
+    return order[(n - 1) % pool.length];
+  }
+  function dailySeed(n, level) {
+    return n * 31 + ["easy", "medium", "hard", "insane"].indexOf(level) + 7;
+  }
+  const DAILY_KEY = "lobsterIsLobster_daily";
+  function readDaily() {
+    const n = dailyNumber();
+    try {
+      const d = JSON.parse(localStorage.getItem(DAILY_KEY) || "null");
+      if (d && d.n === n && d.done) return d;
+    } catch (e) { /* sem localStorage */ }
+    return { n, done: {} };
+  }
+  function dailyDone(level) { return !!readDaily().done[level]; }
+  const STREAK_KEY = "lobsterIsLobster_streak";
+  function readStreak() {
+    try {
+      const d = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
+      if (d && Number.isFinite(d.last) && Number.isFinite(d.count)) return d;
+    } catch (e) { /* sem localStorage */ }
+    return { last: 0, count: 0 };
+  }
+  // sequência atual: dias seguidos com pelo menos uma palavra do dia jogada
+  // (continua valendo se o último dia jogado foi ontem; zera se pulou um dia)
+  function currentStreak() {
+    const st = readStreak();
+    return st.last >= dailyNumber() - 1 ? st.count : 0;
+  }
+  const DAYS_KEY = "lobsterIsLobster_days";
+  function readDays() {
+    try {
+      const a = JSON.parse(localStorage.getItem(DAYS_KEY) || "[]");
+      return Array.isArray(a) ? a.filter(Number.isFinite) : [];
+    } catch (e) { return []; }
+  }
+  function markDailyDone(level) {
+    try {
+      const days = readDays();
+      if (!days.includes(dailyNumber())) {
+        days.push(dailyNumber());
+        localStorage.setItem(DAYS_KEY, JSON.stringify(days.slice(-90)));
+      }
+    } catch (e) { /* segue sem salvar */ }
+    const d = readDaily();
+    d.done[level] = 1;
+    try { localStorage.setItem(DAILY_KEY, JSON.stringify(d)); } catch (e) { /* segue sem salvar */ }
+    const n = dailyNumber();
+    const st = readStreak();
+    if (st.last !== n) {
+      const next = { last: n, count: st.last === n - 1 ? st.count + 1 : 1 };
+      try { localStorage.setItem(STREAK_KEY, JSON.stringify(next)); } catch (e) { /* segue sem salvar */ }
+    }
+  }
+  function dailyCaption() {
+    const streak = currentStreak();
+    return streak > 0 ? t(streak === 1 ? "daily.streak1" : "daily.streakN", { n: streak }) : "";
+  }
+
+  function timeToNext() {
+    const ms = Math.min(86400000, Math.max(0, DAILY_EPOCH_MS + dailyNumber() * 86400000 - Date.now()));
+    const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+    return h > 0 ? `${h}h ${m}min` : `${m}min`;
+  }
+  // painel do resultado do desafio: a sequência é o centro da tela
+  function makeStreakPanel(data) {
+    const n = currentStreak();
+    const box = document.createElement("div");
+    box.className = "streak-panel";
+    const num = document.createElement("div");
+    num.className = "streak-num";
+    num.textContent = String(n);
+    const lab = document.createElement("div");
+    lab.className = "streak-label";
+    lab.textContent = n <= 1 ? t("streak.first") : t("streak.days");
+    const dots = document.createElement("div");
+    dots.className = "streak-dots";
+    const played = new Set(readDays());
+    const today = dailyNumber();
+    for (let i = 6; i >= 0; i--) {
+      const dot = document.createElement("span");
+      dot.className = "streak-dot" + (played.has(today - i) ? " on" : "") + (i === 0 ? " today" : "");
+      dots.appendChild(dot);
+    }
+    const next = document.createElement("div");
+    next.className = "streak-next";
+    next.textContent = t("streak.comeback", { time: timeToNext() });
+    box.appendChild(num); box.appendChild(lab); box.appendChild(dots);
+    if (data) {
+      const sum = document.createElement("div");
+      sum.className = "streak-summary";
+      sum.textContent = t("daily.summary", { c: correctCount, t: totalRounds, p: data.percent, w: baseOf(currentWord) });
+      box.appendChild(sum);
+    }
+    box.appendChild(next);
+    return box;
+  }
+  let nextRunDaily = false;      // consumido pelo próximo initGame
+  let currentDailyNumber = null; // número do dia se a partida atual é a palavra do dia
+  // palavra pra começar um nível: a do dia (só no nível do desafio) se ainda não foi jogada, senão uma livre, senão uma livre
+  // o desafio do dia vale só neste nível; os outros são treino livre
+  const DAILY_LEVEL = "medium";
+  function wordForLevel(level, wantDaily) {
+    dailyNoticeActive = false;
+    if (wantDaily && level === DAILY_LEVEL && !dailyDone(level)) { nextRunDaily = true; return dailyWord(dailyNumber()); }
+    nextRunDaily = false;
+    return pickAnotherWord();
   }
 
   // ---------- estatística de "quanto da população mundial te entenderia" ----------
@@ -2633,7 +2893,9 @@
         word: currentWord,
         total_languages: totalRounds,
         time_limit_seconds: gamePhase === "playing" && usesCountdown ? TIME_LIMIT_SEC : null,
-        start_source: source
+        start_source: source,
+        daily: gamePhase === "playing" && currentDailyNumber !== null,
+        daily_number: gamePhase === "playing" ? currentDailyNumber : null
       },
       summary: null
     };
@@ -2699,7 +2961,7 @@
       // reconhecíveis do pool (não só top10), pra maioria da partida ser
       // familiar e sobrar só 1-2 rodadas genuinamente desafiadoras
       const familiarAvailable = shuffle(pool.filter((l) => EASY_FAMILIAR_NAMES.includes(l.name)));
-      const guaranteedCount = Math.min(7 + Math.floor(Math.random() * 2), familiarAvailable.length, drawCount);
+      const guaranteedCount = Math.min(7 + Math.floor(rng() * 2), familiarAvailable.length, drawCount);
       const guaranteed = familiarAvailable.slice(0, guaranteedCount);
       const rest = pool.filter((l) => !guaranteed.includes(l));
       const fillerCount = Math.max(drawCount - guaranteed.length, 0);
@@ -2711,7 +2973,7 @@
       // um mini-hard" só porque o resto do pool de 49 é majoritariamente de
       // scripts não-latinos; o resto do sorteio segue aleatório
       const commonsAvailable = shuffle(pool.filter((l) => TOP10_NAMES.includes(l.name)));
-      const guaranteedCommonCount = Math.min(4 + Math.floor(Math.random() * 3), commonsAvailable.length); // 4, 5 ou 6
+      const guaranteedCommonCount = Math.min(4 + Math.floor(rng() * 3), commonsAvailable.length); // 4, 5 ou 6
       const guaranteedCommon = commonsAvailable.slice(0, guaranteedCommonCount);
       // + 1 ou 2 línguas latinas "fáceis" (mesmo pool do Easy) fora do top10,
       // pra suavizar a transição fácil -> médio sem tirar espaço dos scripts
@@ -2719,7 +2981,7 @@
       const easyLatinAvailable = shuffle(
         pool.filter((l) => EASY_POOL_NAMES.includes(l.name) && !guaranteedCommon.includes(l))
       );
-      const guaranteedEasyLatinCount = Math.min(1 + Math.floor(Math.random() * 2), easyLatinAvailable.length); // 1 ou 2
+      const guaranteedEasyLatinCount = Math.min(1 + Math.floor(rng() * 2), easyLatinAvailable.length); // 1 ou 2
       const guaranteedEasyLatin = easyLatinAvailable.slice(0, guaranteedEasyLatinCount);
       const guaranteed = [...guaranteedCommon, ...guaranteedEasyLatin];
       const rest = pool.filter((l) => !guaranteed.includes(l));
@@ -2742,7 +3004,7 @@
 
   function shuffle(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(rng() * (i + 1));
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
@@ -2907,6 +3169,41 @@
       return false; // localStorage bloqueado (modo privado etc.) — trata como primeira visita
     }
   }
+  // quem chega por um link externo (ex.: bored.com) quer jogar já: pula o
+  // tutorial e deixa "como jogar" como opção. Google/Bing e acesso direto
+  // continuam com o fluxo normal.
+  let referralSkip = false;
+  // aviso único de novidade (palavra do dia) pra quem já conhecia o jogo
+  const NOTICE_KEY = "lobsterIsLobster_seenDailyNotice";
+  let dailyNoticeActive = false;
+  function buildDailyNotice(id) {
+    const box = document.createElement("div");
+    box.className = "daily-notice";
+    if (id) box.id = id;
+    const span = document.createElement("span");
+    span.textContent = t("notice.daily");
+    const x = document.createElement("button");
+    x.type = "button";
+    x.setAttribute("aria-label", "close");
+    x.textContent = "×";
+    x.addEventListener("click", () => { dailyNoticeActive = false; box.remove(); });
+    box.appendChild(span);
+    box.appendChild(x);
+    try { localStorage.setItem(NOTICE_KEY, "1"); } catch (e) { /* segue */ }
+    return box;
+  }
+  function isExternalReferral() {
+    try {
+      const ref = document.referrer;
+      if (!ref) return false;
+      const host = new URL(ref).hostname.replace(/^www\./, "");
+      if (!host || host === location.hostname.replace(/^www\./, "")) return false;
+      if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex)\./.test(host)) return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
   function markTutorialSeen() {
     try {
       localStorage.setItem(RETURN_KEY, "1");
@@ -2918,7 +3215,7 @@
   // pra quem já viu o tutorial antes: pula direto pra escolha de nível,
   // sem repetir as 3 rodadas de "lobster" nem as dicas de digitação
   function startReturningFlow() {
-    captureEvent("tutorial_skipped", { reason: "returning_visitor" });
+    captureEvent("tutorial_skipped", { reason: referralSkip ? "external_referrer" : "returning_visitor" });
     gamePhase = "tutorial";
     clearIdleTimer();
     document.getElementById("gameClockWrap").classList.remove("visible");
@@ -3012,7 +3309,12 @@
     updateLevelPanel(currentLevel);
     totalRounds = LEVEL_TOTALS[currentLevel];
     usesCountdown = currentLevel !== "insane"; // easy/medium/hard: 2 min regressivos · insane: sobe, sem limite
-    remaining = shuffle(buildLangsForWord(word, currentLevel));
+    const isDaily = nextRunDaily;
+    nextRunDaily = false;
+    currentDailyNumber = isDaily ? dailyNumber() : null;
+    remaining = isDaily
+      ? withSeed(dailySeed(currentDailyNumber, currentLevel), () => shuffle(buildLangsForWord(word, currentLevel)))
+      : shuffle(buildLangsForWord(word, currentLevel));
     challengeIndex = 0;
     attemptsCount = 0;
     correctCount = 0;
@@ -3870,57 +4172,104 @@
     document.getElementById("mobileMenuLevelInfo").textContent = LEVEL_PANEL_TEXT[level];
   }
 
+  function newLine(flow) {
+    const line = document.createElement("div");
+    line.className = "line";
+    flow.appendChild(line);
+    scrollToLine(line);
+    return line;
+  }
+
+  // abertura: 1 = desafio do dia, 2 = jogo livre (aí sim aparecem os níveis)
   function showLevelIntro(returning) {
     const flow = document.getElementById("flow");
-
     const spacer = document.createElement("div");
     spacer.className = "line";
     spacer.innerHTML = "&nbsp;";
     flow.appendChild(spacer);
 
-    const line1 = document.createElement("div");
-    line1.className = "line";
-    flow.appendChild(line1);
-    scrollToLine(line1);
-
-    typeSegments(line1, [{ text: returning ? t("intro.welcome") : t("intro.tutorialDone") }], () => {
-      const line2 = document.createElement("div");
-      line2.className = "line";
-      flow.appendChild(line2);
-      scrollToLine(line2);
-
-      typeSegments(line2, [{ text: t("intro.choose") }], () => {
-        const line3 = document.createElement("div");
-        line3.className = "line";
-        flow.appendChild(line3);
-        scrollToLine(line3);
-
-        typeSegments(
-          line3,
-          [
-            { text: t("lw.easy"), className: "level-word", dataLevel: "easy" },
-            { text: ", " },
-            { text: t("lw.medium"), className: "level-word", dataLevel: "medium" },
-            { text: ", " },
-            { text: t("lw.hard"), className: "level-word", dataLevel: "hard" },
-            { text: ", " },
-            { text: t("lw.insane"), className: "level-word", dataLevel: "insane" }
-          ],
-          () => {
-            attachLevelWordHandlers(line3);
-
-            const line4 = document.createElement("div");
-            line4.className = "line";
-            flow.appendChild(line4);
-            scrollToLine(line4);
-            typeSegments(line4, [{ text: t("intro.click") }], () => {
-              createLevelSelectInput(line4);
-              scrollToLine(line4);
-            });
-          }
-        );
+    const line1 = newLine(flow);
+    typeSegments(line1, [{ text: returning ? t(referralSkip ? "intro.welcomeNew" : "intro.welcome") : t("intro.tutorialDone") }], () => {
+      const n = dailyNumber();
+      const done = dailyDone(DAILY_LEVEL);
+      let tag = "";
+      if (dailyNoticeActive) {
+        tag = " · " + t("open.new");
+        try { localStorage.setItem(NOTICE_KEY, "1"); } catch (e) { /* segue */ }
+      }
+      const l2 = newLine(flow);
+      typeSegments(l2, [
+        { text: "1 · " },
+        done
+          ? { text: t("open.done"), style: "text-decoration: line-through; color: #9aa1ac" }
+          : { text: t("open.daily"), className: "level-word", dataLevel: "daily" },
+        { text: (done && dailyCaption() ? " · " + dailyCaption() : "") + tag }
+      ], () => {
+        const l3 = newLine(flow);
+        typeSegments(l3, [
+          { text: "2 · " },
+          { text: t("open.free"), className: "level-word", dataLevel: "free" },
+          { text: "" }
+        ], () => {
+          const l4 = newLine(flow);
+          typeSegments(l4, [{ text: t("open.pick") }], () => {
+            const wrap = createLevelSelectInput(l4, matchModeChoice, (mode) => chooseMode(mode, flow, wrap));
+            [l2, l3].forEach((ln) => ln.querySelectorAll(".level-word").forEach((el) => {
+              el.addEventListener("click", () => chooseMode(el.dataset.level, flow, wrap));
+            }));
+            scrollToLine(l4);
+          });
+        });
       });
     });
+  }
+
+  let freePlayShown = false;
+  function chooseMode(mode, flow, inputWrap) {
+    captureEvent("mode_chosen", { mode });
+    if (mode === "daily") {
+      if (dailyDone(DAILY_LEVEL)) {
+        if (inputWrap) inputWrap.querySelector("input").value = "";
+        return; // já feito hoje: a linha acima mostra sequência e próximo desafio
+      }
+      document.getElementById("levelDescCard").style.display = "none";
+      initGame(wordForLevel(DAILY_LEVEL, true), DAILY_LEVEL, true);
+      return;
+    }
+    if (freePlayShown) return;
+    freePlayShown = true;
+    if (inputWrap) inputWrap.remove();
+    showFreePlayLevels(flow);
+  }
+
+  function showFreePlayLevels(flow) {
+    const spacer = newLine(flow);
+    spacer.innerHTML = "&nbsp;";
+    const line3 = newLine(flow);
+    typeSegments(line3, [
+      { text: t("intro.choose") + " " },
+      { text: t("lw.easy"), className: "level-word", dataLevel: "easy" },
+      { text: ", " },
+      { text: t("lw.medium"), className: "level-word", dataLevel: "medium" },
+      { text: ", " },
+      { text: t("lw.hard"), className: "level-word", dataLevel: "hard" },
+      { text: ", " },
+      { text: t("lw.insane"), className: "level-word", dataLevel: "insane" }
+    ], () => {
+      attachLevelWordHandlers(line3);
+      const line4 = newLine(flow);
+      typeSegments(line4, [{ text: t("intro.click") }], () => {
+        createLevelSelectInput(line4);
+        scrollToLine(line4);
+      });
+    });
+  }
+
+  function matchModeChoice(raw) {
+    const f = foldText(raw);
+    if (f === "1" || /^(daily|desafio|desafio do dia|palavra do dia|desafio diario)/.test(f)) return "daily";
+    if (f === "2" || /^(free|livre|libre|jogo livre|juego libre|free play)/.test(f)) return "free";
+    return null;
   }
 
   // digita 1-4 (ou o nome do nível) + enter pra escolher — mesma mecânica
@@ -3938,15 +4287,15 @@
 
   function selectLevel(level) {
     document.getElementById("levelDescCard").style.display = "none";
-    const nextWord = WORD_LIST.filter((w) => w !== "lobster")[
-      Math.floor(Math.random() * (WORD_LIST.length - 1))
-    ];
+    const nextWord = wordForLevel(level);
     initGame(nextWord, level, true);
   }
 
   // usado só no desktop — no mobile, o fim do tutorial vai direto pra
   // mobileShowLevelEnd() com botões grandes, sem precisar digitar nada
-  function createLevelSelectInput(line) {
+  function createLevelSelectInput(line, matcher, onPick) {
+    matcher = matcher || matchLevelChoice;
+    onPick = onPick || selectLevel;
     const wrap = document.createElement("span");
     wrap.className = "blank-wrap";
     const display = document.createElement("span");
@@ -3964,9 +4313,10 @@
     }
 
     function handleEnter(input) {
-      const picked = matchLevelChoice(input.value);
+      const picked = matcher(input.value);
       if (picked) {
-        selectLevel(picked);
+        onPick(picked);
+        if (matcher !== matchLevelChoice) { input.value = ""; render(""); }
       } else {
         input.value = "";
         render("");
@@ -3984,7 +4334,17 @@
 
     render("");
     input.focus();
-    input.addEventListener("input", () => render(input.value));
+    input.addEventListener("input", () => {
+      render(input.value);
+      const v = input.value.trim();
+      if (/^\d$/.test(v)) { // um dígito já escolhe, sem precisar de Enter
+        const picked = matcher(v);
+        if (picked) {
+          onPick(picked);
+          if (matcher !== matchLevelChoice) { input.value = ""; render(""); }
+        }
+      }
+    });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -3992,6 +4352,7 @@
       }
     });
     wrap.addEventListener("click", () => input.focus());
+    return wrap;
   }
 
   function attachLevelWordHandlers(container) {
@@ -4192,7 +4553,14 @@
     const headerBold = `700 ${28 * scale}px ${fontFamily}`;
     const headerWords = richWordsFromHtml(t("reason.completed", { c: correctCount, t: totalRounds, lvl: capitalize(t("lvl." + level)), time: elapsedStr }));
     const lines = layoutRichWords(ctx, headerWords, 330 * scale, headerRegular, headerBold);
-    let y = drawRichLines(ctx, lines, W / 2, 64 * scale, 36 * scale, headerRegular, headerBold, ink);
+    const daily = currentDailyNumber !== null;
+    if (daily) {
+      ctx.fillStyle = "#6b7280";
+      ctx.font = `700 ${12 * scale}px ${fontFamily}`;
+      ctx.fillText(t("daily.label", { n: currentDailyNumber }).toUpperCase(), W / 2, 36 * scale);
+      ctx.fillStyle = ink;
+    }
+    let y = drawRichLines(ctx, lines, W / 2, (daily ? 80 : 64) * scale, 36 * scale, headerRegular, headerBold, ink);
 
     // anel estilo "adesivo": contorno preto grosso, arco pastel varrendo as cores do jogo
     const cx = W / 2;
@@ -4231,7 +4599,7 @@
 
   function makeResultCard(data) {
     const canvas = document.createElement("canvas");
-    canvas.className = "result-card";
+    canvas.className = "result-card" + (currentDailyNumber !== null ? " small" : "");
     try {
       drawShareCard(canvas, correctCount, totalRounds, currentLevel, data.elapsed, currentWord, data.percent);
     } catch (e) { return null; }
@@ -4316,6 +4684,7 @@
   function showResultsBlock(reason) {
     reason = reason || "completed";
     finishAnalyticsRun(reason);
+    if (currentDailyNumber !== null) markDailyDone(currentLevel);
     if (IS_MOBILE) {
       mobileShowResults(reason);
       return;
@@ -4337,7 +4706,9 @@
 
     const main = document.createElement("div");
     main.className = "results-main reveal-item";
-    const card = makeResultCard(data);
+    const isDaily = currentDailyNumber !== null;
+    if (isDaily) main.appendChild(makeStreakPanel(data));
+    const card = isDaily ? null : makeResultCard(data);
     if (card) main.appendChild(card);
     const side = document.createElement("div");
     side.className = "results-side";
@@ -4367,7 +4738,8 @@
         <button class="share-icon-btn" id="shareTiktok" aria-label="${t('share.aria', { name: 'TikTok' })}">${SHARE_ICONS.tiktok}</button>
       </div>
       </div>
-      <div class="results-level-switch">
+      ${isDaily ? `<a href="#" class="free-link" id="freePlayLink">${t("open.free")} ›</a>` : ""}
+      <div class="results-level-switch"${isDaily ? ' id="freeSwitch" style="display:none"' : ""}>
         <div class="level-mini-group" id="resultsLevelSwitchGroup">
           <button class="level-mini-btn" id="tryDifferentWordBtn">${t("tryDifferent")}</button>
           <button class="level-mini-btn" data-level="easy">${t("lvl.easy")}</button>
@@ -4378,6 +4750,13 @@
       </div>
     `;
     side.appendChild(actions);
+
+    if (currentDailyNumber === null) {
+      const dailyCap = document.createElement("div");
+      dailyCap.className = "daily-caption";
+      dailyCap.textContent = dailyCaption();
+      side.appendChild(dailyCap);
+    }
 
     document.getElementById("flow").appendChild(block);
     scrollResultsToTop(block);
@@ -4392,6 +4771,14 @@
     // "Share your result" gera o PNG (melhor caminho pro Instagram/TikTok,
     // que não têm link de "postar com imagem pronta" — só resta baixar e
     // postar manualmente, inclusive pelos ícones redondos abaixo)
+    const freeLink = document.getElementById("freePlayLink");
+    if (freeLink) {
+      freeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        freeLink.style.display = "none";
+        document.getElementById("freeSwitch").style.display = "";
+      });
+    }
     document.getElementById("shareResultBtn").addEventListener("click", () => shareResultCard());
     document.getElementById("copyTextBtn").addEventListener("click", (e) => copyShareText(e.currentTarget));
     document.getElementById("tryDifferentWordBtn").addEventListener("click", () => {
@@ -4400,7 +4787,7 @@
     document.querySelectorAll("#resultsLevelSwitchGroup .level-mini-btn[data-level]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.level === currentLevel);
       btn.addEventListener("click", () => {
-        initGame(pickAnotherWord(), btn.dataset.level, true, "level_change");
+        initGame(wordForLevel(btn.dataset.level), btn.dataset.level, true, "level_change");
       });
     });
     wireShareIconButtons();
@@ -4423,6 +4810,10 @@
   const SHARE_URL = "https://lobsterislobster.online" + (LANG === "en" ? "" : "/?lang=" + LANG);
 
   function buildShareText() {
+    if (currentDailyNumber !== null) {
+      const st = currentStreak();
+      return t("share.text.daily", { n: currentDailyNumber, c: correctCount, t: totalRounds, lvl: levelName(currentLevel) }) + (st > 1 ? t("share.text.streak", { s: st }) : "");
+    }
     return t("share.text", { c: correctCount, t: totalRounds, lvl: levelName(currentLevel) });
   }
 
@@ -4742,8 +5133,50 @@
     document.getElementById("mobileGame").classList.remove("active");
     const el = document.getElementById("mobileLevelEnd");
     document.getElementById("mobileLevelEndText").textContent = returning
-      ? t("end.welcome")
-      : t("end.tutorialDone");
+      ? t(referralSkip ? "end.welcomeNew" : "end.welcome", { n: dailyNumber() })
+      : t("end.tutorialDone", { n: dailyNumber() });
+    document.querySelectorAll("#mobileLevelEnd .mobile-level-end-btn[data-level]").forEach((b) => {
+      b.textContent = t("lvl." + b.dataset.level);
+    });
+    // 1º passo: desafio do dia ou jogo livre
+    {
+      const n = dailyNumber();
+      const done = dailyDone(DAILY_LEVEL);
+      let tag = "";
+      if (dailyNoticeActive) {
+        tag = " · " + t("open.new");
+        try { localStorage.setItem(NOTICE_KEY, "1"); } catch (e) { /* segue */ }
+      }
+      const dbtn = document.getElementById("mobileModeDaily");
+      dbtn.textContent = "1 · " + (done ? t("open.done") : t("open.daily"));
+      dbtn.classList.toggle("done", done);
+      document.getElementById("mobileModeSub").textContent = done ? dailyCaption() : (tag ? t("open.new") + " · " : "") + t("open.daily.sub");
+      document.getElementById("mobileModeFree").textContent = "2 · " + t("open.free");
+      document.getElementById("mobileLevelsBack").textContent = t("open.back");
+      document.getElementById("mobileModeBox").style.display = "";
+      document.getElementById("mobileLevelsBox").style.display = "none";
+    }
+    let howto = document.getElementById("mobileHowtoLink");
+    if (referralSkip) {
+      if (!howto) {
+        howto = document.createElement("a");
+        howto.id = "mobileHowtoLink";
+        howto.href = "#";
+        howto.className = "howto-link";
+        howto.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          captureEvent("howto_clicked");
+          referralSkip = false;
+          el.classList.remove("active");
+          startTutorial();
+        });
+        el.appendChild(howto);
+      }
+      howto.textContent = t("howto.link");
+      howto.style.display = "";
+    } else if (howto) {
+      howto.style.display = "none";
+    }
     el.classList.add("active");
     // solta o foco do campo de digitação — sem isso, o teclado continuava
     // aberto nessa tela mesmo sem ter mais nada pra digitar
@@ -4753,9 +5186,7 @@
 
   function mobileSelectLevelFromEnd(level) {
     document.getElementById("mobileLevelEnd").classList.remove("active");
-    const nextWord = WORD_LIST.filter((w) => w !== "lobster")[
-      Math.floor(Math.random() * (WORD_LIST.length - 1))
-    ];
+    const nextWord = wordForLevel(level);
     initGame(nextWord, level, true);
   }
 
@@ -4792,12 +5223,30 @@
             <button class="level-mini-btn" data-level="insane">${t("lvl.insane")}</button>
           </div>
         </div>
+        <div class="daily-caption">${dailyCaption()}</div>
         <a href="#" class="mobile-results-about-link" id="mobileResultsAbout">${t("about")}</a>
         <div class="mobile-results-lang" id="mobileResultsLang"></div>
       </div>
     `;
     el.classList.add("active");
-    const mCard = makeResultCard(data);
+    if (currentDailyNumber !== null) {
+      const cap = el.querySelector(".daily-caption");
+      if (cap) cap.remove();
+      el.insertBefore(makeStreakPanel(data), document.getElementById("mobileResultsActions"));
+      const sw = el.querySelector(".mobile-results-level-switch");
+      const about = el.querySelector(".mobile-results-about-link");
+      if (about) about.style.display = "none";
+      if (sw) {
+        sw.style.display = "none";
+        const fl = document.createElement("a");
+        fl.href = "#";
+        fl.className = "free-link";
+        fl.textContent = t("open.free") + " ›";
+        fl.addEventListener("click", (e) => { e.preventDefault(); fl.style.display = "none"; sw.style.display = ""; });
+        sw.parentNode.insertBefore(fl, sw);
+      }
+    }
+    const mCard = currentDailyNumber !== null ? null : makeResultCard(data);
     if (mCard) {
       const acts = document.getElementById("mobileResultsActions");
       acts.insertBefore(mCard, acts.firstChild);
@@ -4815,7 +5264,7 @@
       btn.classList.toggle("active", btn.dataset.level === currentLevel);
       btn.addEventListener("click", () => {
         el.classList.remove("active");
-        initGame(pickAnotherWord(), btn.dataset.level, true, "level_change");
+        initGame(wordForLevel(btn.dataset.level), btn.dataset.level, true, "level_change");
       });
     });
     document.getElementById("mobileResultsAbout").addEventListener("click", (e) => {
@@ -4848,9 +5297,7 @@
   document.querySelectorAll(".level-mini-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.getElementById("mobileMenuOverlay").classList.remove("visible");
-      const choices = WORD_LIST.filter((w) => w !== currentWord && w !== "lobster");
-      const nextWord = choices[Math.floor(Math.random() * choices.length)];
-      initGame(nextWord, btn.dataset.level, true, "level_change");
+      initGame(wordForLevel(btn.dataset.level), btn.dataset.level, true, "level_change");
     });
   });
 
@@ -4890,10 +5337,33 @@
     showAboutPage();
   });
 
+  document.getElementById("mobileModeDaily").addEventListener("click", () => {
+    captureEvent("mode_chosen", { mode: "daily" });
+    if (dailyDone(DAILY_LEVEL)) return;
+    document.getElementById("mobileLevelEnd").classList.remove("active");
+    initGame(wordForLevel(DAILY_LEVEL, true), DAILY_LEVEL, true);
+  });
+  document.getElementById("mobileModeFree").addEventListener("click", () => {
+    captureEvent("mode_chosen", { mode: "free" });
+    document.getElementById("mobileModeBox").style.display = "none";
+    document.getElementById("mobileLevelsBox").style.display = "";
+  });
+  document.getElementById("mobileLevelsBack").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.getElementById("mobileModeBox").style.display = "";
+    document.getElementById("mobileLevelsBox").style.display = "none";
+  });
   document.querySelectorAll(".mobile-level-end-btn").forEach((btn) => {
     btn.addEventListener("click", () => mobileSelectLevelFromEnd(btn.dataset.level));
   });
 
+  try {
+    dailyNoticeActive = hasSeenTutorial() && localStorage.getItem(NOTICE_KEY) !== "1";
+  } catch (e) { dailyNoticeActive = false; }
+  if (!hasSeenTutorial() && isExternalReferral()) {
+    referralSkip = true;
+    markTutorialSeen();
+  }
   if (hasSeenTutorial()) {
     startReturningFlow();
   } else {
