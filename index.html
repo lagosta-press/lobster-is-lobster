@@ -33,6 +33,32 @@
 <meta name="twitter:title" content="Lobster is Lobster — Free Language Guessing Game" />
 <meta name="twitter:description" content="A word appears in a language you don't know. Guess which one it is. Free, no sign-up, nearly 100 languages." />
 <script>
+    // ---------- TESTE A/B do desafio do dia ----------
+    // "five" = desafio novo (5 idiomas, 3 tentativas) · "classic" = o de sempre.
+    // Sorteado uma vez por navegador e guardado. Para encerrar o teste: 1 põe
+    // todo mundo no novo, 0 põe todo mundo no clássico (vale até pra quem já foi sorteado).
+    window.__lobsterFiveShare = 0.5;
+    (function () {
+      var share = window.__lobsterFiveShare, key = "lobsterIsLobster_abFive", v = null, tag = null;
+      var forced = null;
+      try { forced = (/[?&]variant=(five|classic)(&|$)/.exec(location.search) || [])[1] || null; } catch (e) { /* segue */ }
+      if (forced) { v = forced; tag = "preview"; } // ?variant= é só pra conferir: fica fora da análise
+      else if (share >= 1 || share <= 0) { v = share >= 1 ? "five" : "classic"; tag = v; }
+      else {
+        try {
+          v = localStorage.getItem(key);
+          if (v !== "five" && v !== "classic") {
+            v = Math.random() < share ? "five" : "classic";
+            localStorage.setItem(key, v);
+          }
+          tag = v;
+        } catch (e) { v = "classic"; tag = "unassigned"; } // sem armazenamento o sorteio não se mantém
+      }
+      window.__lobsterVariant = v;
+      window.__lobsterVariantTag = tag;
+    })();
+</script>
+<script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="Bl Hl zl Ul Gl init fu pu du vu bu Ta cu wu lu Cu Tu Mu capture getExtension gu ql Ru calculateEventProperties Eu register register_once register_for_session unregister unregister_for_session Ou hu Au getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync $u identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset Du shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty Pu xu createPersonProfile setInternalOrTestUser Fu Zl Jl opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing ku debug Ma ds getPageViewId captureTraceFeedback captureTraceMetric nu".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc', {
         api_host: 'https://us.i.posthog.com',
@@ -44,6 +70,7 @@
         before_send: function (e) {
             try {
                 if (e && e.properties) {
+                    e.properties.challenge_variant = window.__lobsterVariantTag;
                     if (e.properties.layout === undefined) e.properties.layout = window.innerWidth <= 700 ? 'mobile' : 'desktop';
                     if (e.properties.language === undefined && window.__lobsterLang) e.properties.language = window.__lobsterLang;
                 }
@@ -1086,6 +1113,36 @@
   .results-block .btn-share-result:hover, #mobileResults .mobile-results-btn-primary:hover, #mobileResults .mobile-results-btn-primary:active { background: #DC87A6; }
   .results-block .btn-copy-text:hover, #mobileCopyBtn:hover, #mobileCopyBtn:active { background: #B9DDC3; }
   .seo-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  /* ---- desafio de 5 línguas ---- */
+  body.nd .bottom-panel .bottom-panel-sep, body.nd .bottom-panel .new-word-link, body.nd .bottom-panel .level-mini-group { display: none; }
+  body.nd .mobile-clock { visibility: hidden; }
+  body.nd .geo-hint { font-size: 1.1rem; line-height: 1.4; }
+  body.nd .mobile-geo-hint .geo-hint { font-size: 1rem; margin-bottom: 4px; }
+  .geo-hint.temp { color: #6b7280; }
+  .nd-pts { font-size: 0.34em; font-weight: 400; vertical-align: super; margin-left: 0.4em; }
+  .nd-result { display: flex; flex-direction: column; align-items: center; width: 100%; margin: auto; font-size: 1rem; line-height: 1.3; }
+  .nd-total { font-size: 120px; font-weight: 800; line-height: 1; color: #171a21; }
+  .nd-total span { font-size: 0.3em; font-weight: 300; color: #6b7280; margin-left: 4px; }
+  .nd-list { display: grid; grid-template-columns: auto auto auto; gap: 10px 16px; align-items: center; margin: 26px 0 24px; text-align: left; }
+  .nd-row { display: contents; }
+  .nd-sq { width: 20px; height: 20px; border-radius: 4px; }
+  .nd-sq.p3 { background: #A2B35A; } .nd-sq.p2 { background: #DCCF4C; } .nd-sq.p1 { background: #F0B58C; } .nd-sq.p0 { background: #e5e7eb; }
+  .nd-w { font-size: 1.45rem; font-weight: 300; overflow-wrap: anywhere; }
+  .nd-w.non-latin { font-weight: 400; }
+  .nd-l { font-size: 1.05rem; font-weight: 400; color: #4b5563; }
+  .nd-streak { font-size: 1rem; font-weight: 400; color: #4b5563; margin: -6px 0 18px; }
+  .nd-share { font-family: inherit; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: #171a21; background: #f3f4f6; border: 0; border-radius: 999px; padding: 13px 32px; cursor: pointer; }
+  .nd-share:hover, .nd-share:active { background: #DC87A6; }
+  .nd-result .free-link { margin-top: 16px; font-weight: 400; }
+  .nd-test { display: flex; gap: 20px; margin-top: 30px; font-size: 0.8rem; font-weight: 400; }
+  .nd-test a { color: #6b7280; }
+  body.nd .mobile-results { overflow-y: auto; }
+  @media (max-width: 700px) {
+    .nd-total { font-size: 84px; }
+    .nd-list { margin: 18px 0; gap: 8px 14px; }
+    .nd-w { font-size: 1.25rem; }
+    .nd-test { margin-top: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -2594,6 +2651,7 @@
     rng = mulberry32(seed);
     try { return fn(); } finally { rng = prev; }
   }
+  const IS_FIVE = window.__lobsterVariant === "five"; // grupo do teste A/B (ver o topo do arquivo)
   const DAILY_EPOCH_MS = Date.UTC(2026, 9, 19); // dia #1
   function dailyNumber() {
     return Math.max(1, Math.floor((Date.now() - DAILY_EPOCH_MS) / 86400000) + 1);
@@ -2650,18 +2708,19 @@
       return Array.isArray(a) ? a.filter(Number.isFinite) : [];
     } catch (e) { return []; }
   }
-  function markDailyDone(level) {
+  function markDailyDone(level, n = dailyNumber()) {
     try {
       const days = readDays();
-      if (!days.includes(dailyNumber())) {
-        days.push(dailyNumber());
+      if (!days.includes(n)) {
+        days.push(n);
         localStorage.setItem(DAYS_KEY, JSON.stringify(days.slice(-90)));
       }
     } catch (e) { /* segue sem salvar */ }
-    const d = readDaily();
-    d.done[level] = 1;
-    try { localStorage.setItem(DAILY_KEY, JSON.stringify(d)); } catch (e) { /* segue sem salvar */ }
-    const n = dailyNumber();
+    if (n === dailyNumber()) {
+      const d = readDaily();
+      d.done[level] = 1;
+      try { localStorage.setItem(DAILY_KEY, JSON.stringify(d)); } catch (e) { /* segue sem salvar */ }
+    }
     const st = readStreak();
     if (st.last !== n) {
       const next = { last: n, count: st.last === n - 1 ? st.count + 1 : 1 };
@@ -2792,7 +2851,7 @@
   }
   LANG_META.concat(INSANE_META).forEach((l) => {
     const loc = L.langs && L.langs[l.name];
-    DISPLAY[l.name] = loc ? loc[0] : l.name;
+    DISPLAY[l.name] = loc ? loc[0] : l.name === "Standard Arabic" ? "Arabic" : l.name;
     const raw = loc ? [loc[0], ...loc[1], l.name, ...l.aliases] : l.aliases;
     l.aliases = Array.from(new Set(raw.map(foldText)));
   });
@@ -3083,6 +3142,8 @@
     // 1) correspondência exata
     const exact = langs.find((l) => foldText(l.name) === g || l.aliases.includes(g));
     if (exact) return exact;
+    // nome exato de OUTRA língua não é erro de digitação ("danish" não vale spanish)
+    if (ALL_META.some((l) => foldText(l.name) === g || l.aliases.includes(g))) return null;
 
     // 2) correspondência com tolerância a erro de digitação
     let best = null;
@@ -3109,6 +3170,7 @@
   }
 
   function updateProgress() {
+    if (nd && nd.active) return; // o desafio novo não tem relógio
     const elapsedMs = Date.now() - startTime;
 
     const clock = document.getElementById("gameClock");
@@ -3247,7 +3309,7 @@
   // pra quem já viu o tutorial antes: pula direto pra escolha de nível,
   // sem repetir as 3 rodadas de "lobster" nem as dicas de digitação
   function startReturningFlow() {
-    captureEvent("tutorial_skipped", { reason: referralSkip ? "external_referrer" : "returning_visitor" });
+    captureEvent("tutorial_skipped", { reason: !referralSkip ? "returning_visitor" : isExternalReferral() ? "external_referrer" : "five_variant" });
     gamePhase = "tutorial";
     clearIdleTimer();
     document.getElementById("gameClockWrap").classList.remove("visible");
@@ -3323,6 +3385,7 @@
   }
 
   function initGame(word, level, resetFlow, source = "level_selection") {
+    ndStop();
     finishAnalyticsRun(source, true);
     if (resetFlow === undefined) resetFlow = true;
     clearIdleTimer();
@@ -4081,6 +4144,7 @@
   }
 
   function handleGuess(rawGuess, source = "keyboard") {
+    if (nd && nd.active) { ndGuess(rawGuess, source); return; }
     const guess = rawGuess.trim();
     if (!guess) return;
     // proteção contra entrada atrasada depois do fim de jogo (ex: várias
@@ -4233,7 +4297,7 @@
       typeSegments(l2, [
         { text: "1 · " },
         done
-          ? { text: t("open.done"), style: "text-decoration: line-through; color: #9aa1ac" }
+          ? { text: t("open.done"), ...(IS_FIVE && ndCanOpen() ? { className: "level-word", dataLevel: "daily" } : {}), style: "text-decoration: line-through; color: #9aa1ac" }
           : { text: t("open.daily"), className: "level-word", dataLevel: "daily" },
         { text: (done && dailyCaption() ? " · " + dailyCaption() : "") + tag }
       ], () => {
@@ -4260,6 +4324,7 @@
   function chooseMode(mode, flow, inputWrap) {
     captureEvent("mode_chosen", { mode });
     if (mode === "daily") {
+      if (IS_FIVE && ndCanOpen()) { ndStart(); return; }
       if (dailyDone(DAILY_LEVEL)) {
         if (inputWrap) inputWrap.querySelector("input").value = "";
         return; // já feito hoje: a linha acima mostra sequência e próximo desafio
@@ -5182,14 +5247,14 @@
       const dbtn = document.getElementById("mobileModeDaily");
       dbtn.textContent = "1 · " + (done ? t("open.done") : t("open.daily"));
       dbtn.classList.toggle("done", done);
-      document.getElementById("mobileModeSub").textContent = done ? dailyCaption() : (tag ? t("open.new") + " · " : "") + t("open.daily.sub");
+      document.getElementById("mobileModeSub").textContent = done ? dailyCaption() : (tag ? t("open.new") + " · " : "") + (IS_FIVE ? nt("sub") : t("open.daily.sub"));
       document.getElementById("mobileModeFree").textContent = "2 · " + t("open.free");
       document.getElementById("mobileLevelsBack").textContent = t("open.back");
       document.getElementById("mobileModeBox").style.display = "";
       document.getElementById("mobileLevelsBox").style.display = "none";
     }
     let howto = document.getElementById("mobileHowtoLink");
-    if (referralSkip) {
+    if (referralSkip && !IS_FIVE) { // o tutorial antigo ensina a regra antiga
       if (!howto) {
         howto = document.createElement("a");
         howto.id = "mobileHowtoLink";
@@ -5371,6 +5436,7 @@
 
   document.getElementById("mobileModeDaily").addEventListener("click", () => {
     captureEvent("mode_chosen", { mode: "daily" });
+    if (IS_FIVE && ndCanOpen()) { ndStart(); return; }
     if (dailyDone(DAILY_LEVEL)) return;
     document.getElementById("mobileLevelEnd").classList.remove("active");
     initGame(wordForLevel(DAILY_LEVEL, true), DAILY_LEVEL, true);
@@ -5389,10 +5455,472 @@
     btn.addEventListener("click", () => mobileSelectLevelFromEnd(btn.dataset.level));
   });
 
+  // ======================================================================
+  // DESAFIO NOVO (grupo "five" do teste A/B): 5 línguas, 3 tentativas, erro vira pista
+  // ======================================================================
+  // [lat, lon, família, ramo] — um ponto por língua: a cidade ou região a que
+  // ela é mais ligada (inglês = Londres, latim = Roma, esperanto = Białystok).
+  const ND_GEO = {
+    "Mandarin Chinese":[39.9,116.4,"st","sin"],"Hindi":[28.6,77.2,"ie","ind"],"Spanish":[40.4,-3.7,"ie","rom"],"French":[48.9,2.4,"ie","rom"],
+    "Standard Arabic":[24.7,46.7,"aa","sem"],"Bengali":[23.8,90.4,"ie","ind"],"Portuguese":[38.7,-9.1,"ie","rom"],"Russian":[55.8,37.6,"ie","sla"],
+    "Urdu":[31.5,74.3,"ie","ind"],"Indonesian":[-6.2,106.8,"an","may"],"German":[52.5,13.4,"ie","ger"],"Japanese":[35.7,139.7,"jp",""],
+    "Swahili":[-6.2,39.2,"nc","ban"],"Marathi":[19.1,72.9,"ie","ind"],"Telugu":[17.4,78.5,"dr",""],"Turkish":[39.9,32.9,"tk",""],"Tamil":[13.1,80.3,"dr",""],
+    "Cantonese":[23.1,113.3,"st","sin"],"Vietnamese":[21.0,105.8,"as",""],"Filipino":[14.6,121.0,"an","phi"],"Korean":[37.6,127.0,"ko",""],
+    "Persian":[35.7,51.4,"ie","ira"],"Hausa":[12.0,8.5,"aa","cha"],"Javanese":[-7.8,110.4,"an","jav"],"Italian":[43.8,11.3,"ie","rom"],
+    "Punjabi":[31.6,74.9,"ie","ind"],"Gujarati":[23.0,72.6,"ie","ind"],"Amharic":[9.0,38.7,"aa","sem"],"Yoruba":[7.4,3.9,"nc","yor"],"Igbo":[6.4,7.5,"nc","igb"],
+    "Sindhi":[25.4,68.4,"ie","ind"],"Nepali":[27.7,85.3,"ie","ind"],"Burmese":[16.8,96.2,"st","bur"],"Thai":[13.8,100.5,"kd",""],"Polish":[52.2,21.0,"ie","sla"],
+    "Ukrainian":[50.5,30.5,"ie","sla"],"Romanian":[44.4,26.1,"ie","rom"],"Dutch":[52.4,4.9,"ie","ger"],"Greek":[38.0,23.7,"ie","gre"],
+    "Zulu":[-29.9,31.0,"nc","ban"],"Xhosa":[-32.0,28.0,"nc","ban"],"Malay":[3.1,101.7,"an","may"],"Sinhala":[6.9,79.9,"ie","ind"],"Khmer":[11.6,104.9,"as",""],
+    "Lao":[18.0,102.6,"kd",""],"Somali":[2.0,45.3,"aa","cus"],"Uzbek":[41.3,69.2,"tk",""],"Azerbaijani":[40.4,49.9,"tk",""],"Kazakh":[51.2,71.4,"tk",""],
+    "Albanian":[41.3,19.8,"ie","alb"],"Armenian":[40.2,44.5,"ie","arm"],"Basque":[43.3,-2.0,"bq",""],"Belarusian":[53.9,27.6,"ie","sla"],"Bosnian":[43.9,18.4,"ie","sla"],
+    "Bulgarian":[42.7,23.3,"ie","sla"],"Catalan":[41.4,2.2,"ie","rom"],"Cebuano":[10.3,123.9,"an","phi"],"Chichewa":[-14.0,33.8,"nc","ban"],"Corsican":[42.3,9.2,"ie","rom"],
+    "Croatian":[45.8,16.0,"ie","sla"],"Czech":[50.1,14.4,"ie","sla"],"Danish":[55.7,12.6,"ie","ger"],"Esperanto":[53.1,23.2,"co",""],"Estonian":[59.4,24.8,"ur","fin"],
+    "Finnish":[60.2,24.9,"ur","fin"],"Frisian":[53.2,5.8,"ie","ger"],"Galician":[42.9,-8.5,"ie","rom"],"Georgian":[41.7,44.8,"ka",""],"Haitian Creole":[18.5,-72.3,"cr",""],
+    "Hawaiian":[21.3,-157.9,"an","pol"],"Hebrew":[31.8,35.2,"aa","sem"],"Hmong":[26.6,106.7,"hm",""],"Hungarian":[47.5,19.0,"ur","hun"],"Icelandic":[64.1,-21.9,"ie","ger"],
+    "Kannada":[13.0,77.6,"dr",""],"Kinyarwanda":[-1.9,30.1,"nc","ban"],"Kurdish":[36.2,44.0,"ie","ira"],"Kyrgyz":[42.9,74.6,"tk",""],"Latin":[41.9,12.5,"ie","rom"],
+    "Latvian":[56.9,24.1,"ie","bal"],"Lithuanian":[54.7,25.3,"ie","bal"],"Luxembourgish":[49.6,6.1,"ie","ger"],"Macedonian":[42.0,21.4,"ie","sla"],"Malagasy":[-18.9,47.5,"an","mal"],
+    "Malayalam":[9.9,76.3,"dr",""],"Maltese":[35.9,14.5,"aa","sem"],"Maori":[-38.1,176.2,"an","pol"],"Mongolian":[47.9,106.9,"mo",""],"Norwegian":[59.9,10.8,"ie","ger"],
+    "Oriya":[20.3,85.8,"ie","ind"],"Pashto":[34.5,69.2,"ie","ira"],"Samoan":[-13.8,-171.8,"an","pol"],"Scottish Gaelic":[57.5,-4.2,"ie","cel"],"Serbian":[44.8,20.5,"ie","sla"],
+    "Sesotho":[-29.3,27.5,"nc","ban"],"Shona":[-17.8,31.1,"nc","ban"],"Slovak":[48.1,17.1,"ie","sla"],"Slovenian":[46.1,14.5,"ie","sla"],"Sundanese":[-6.9,107.6,"an","sun"],
+    "English":[51.5,-0.1,"ie","ger"]
+  };
+  // línguas que não são resposta no jogo, mas que as pessoas chutam
+  // [nome en, nome pt, outros nomes, lat, lon, família, ramo]
+  const ND_EXTRA = [
+    ["Swedish","Sueco",[],59.3,18.1,"ie","ger"],["Irish","Irlandês",["irish gaelic"],53.3,-9.0,"ie","cel"],["Welsh","Galês",[],52.4,-4.0,"ie","cel"],
+    ["Breton","Bretão",[],48.2,-3.0,"ie","cel"],["Faroese","Feroês",[],62.0,-6.8,"ie","ger"],["Afrikaans","Africâner",["africaner"],-33.9,18.4,"ie","ger"],
+    ["Yiddish","Iídiche",["idiche"],52.2,21.0,"ie","ger"],["Tibetan","Tibetano",[],29.7,91.1,"st","tib"],["Uyghur","Uigur",["uighur"],43.8,87.6,"tk",""],
+    ["Tatar","Tártaro",[],55.8,49.1,"tk",""],["Turkmen","Turcomeno",[],38.0,58.4,"tk",""],["Tajik","Tajique",[],38.6,68.8,"ie","ira"],
+    ["Assamese","Assamês",[],26.1,91.7,"ie","ind"],["Sanskrit","Sânscrito",[],28.6,77.2,"ie","ind"],["Tigrinya","Tigrínia",[],15.3,38.9,"aa","sem"],
+    ["Wolof","Wolof",["uolofe"],14.7,-17.4,"nc","wol"],["Quechua","Quéchua",[],-13.5,-72.0,"qu",""],["Guarani","Guarani",[],-25.3,-57.6,"tu",""],
+    ["English","Inglês",["english"],51.5,-0.1,"ie","ger"],["Portuguese","Português",["portuguese"],38.7,-9.1,"ie","rom"]
+  ];
+  const ND_TXT = {
+    en: {
+      sub: "5 languages, the same for everyone", panel: "5 languages · 3 tries each", intro: "which language is it? you get 3 tries. a miss tells you how far off you are.",
+      last: "last try. {hint}", again: "you already tried that one", unknown: "I don't know that language, try another name",
+      near: "less than 100 km off", far: "go {km} km {dir}", branch: "close relative", family: "same family", other: "another family",
+      dirs: ["north","northeast","east","southeast","south","southwest","west","northwest"],
+      pts: "points", streak: "{n} days in a row", share: "Share", copied: "Copied!"
+    },
+    pt: {
+      sub: "5 idiomas, iguais para todo mundo", panel: "5 idiomas · 3 tentativas em cada", intro: "que idioma é este? você tem 3 tentativas. o erro mostra a que distância você está.",
+      last: "última tentativa. {hint}", again: "esse você já tentou", unknown: "não conheço esse idioma, tente outro nome",
+      near: "a menos de 100 km", far: "siga {km} km para {dir}", branch: "parente próximo", family: "mesma família", other: "outra família",
+      dirs: ["o norte","nordeste","leste","sudeste","o sul","sudoeste","oeste","noroeste"],
+      pts: "pontos", streak: "{n} dias seguidos", share: "Compartilhar", copied: "Copiado!"
+    }
+  };
+  function nt(key, vars) {
+    let s = (ND_TXT[LANG] || ND_TXT.en)[key];
+    if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+    return s;
+  }
+  const ND_ALL = ALL_META.map((l) => ({ name: l.name, label: langLabel(l), aliases: l.aliases, geo: ND_GEO[l.name] }));
+  ND_EXTRA.forEach((x) => {
+    if (ND_ALL.some((l) => l.name === x[0])) return;
+    const label = LANG === "pt" ? x[1] : x[0];
+    ND_ALL.push({ name: x[0], label: label.toLowerCase(), aliases: [x[0], x[1], ...x[2]].map(foldText), geo: x.slice(3) });
+  });
+  const ndByName = (name) => ND_ALL.find((l) => l.name === name);
+
+  // da mais reconhecida à mais difícil, pela taxa de acerto de primeira no
+  // nível médio (PostHog, 29/11 a 29/12). Uma língua de cada degrau por dia.
+  const ND_TIERS = [
+    ["Korean","Mandarin Chinese","Russian","Spanish","Standard Arabic","French","Greek"],
+    ["German","Italian","Hindi","Thai","Japanese"],
+    ["Ukrainian","Dutch","Vietnamese","Turkish","Polish","Filipino","Indonesian","Persian"],
+    ["Urdu","Amharic","Malay","Bengali","Nepali","Romanian","Swahili","Tamil","Telugu","Marathi"],
+    ["Hausa","Yoruba","Igbo","Somali","Zulu","Xhosa","Javanese","Sinhala","Burmese","Khmer","Lao","Gujarati","Punjabi","Sindhi","Uzbek","Azerbaijani","Kazakh"]
+  ];
+  // igual para todo mundo, em qualquer língua da interface, sempre na mesma ordem
+  function ndLangsForDay(n) {
+    const w = dailyWord(n);
+    const key = (name) => canonicalizeArabicScript(foldText(WORDS[w][name]));
+    const used = [foldText(w), key("Portuguese")];
+    return ND_TIERS.map((tier, ti) => {
+      const order = withSeed(4211 + ti, () => shuffle([...tier]));
+      for (let i = 0; i < order.length; i++) {
+        const name = order[(n + i) % order.length];
+        if (!used.includes(key(name))) { used.push(key(name)); return name; }
+      }
+      return order[n % order.length];
+    });
+  }
+
+  // nome digitado -> língua. Nome exato sempre ganha; só depois vem a
+  // tolerância a erro de digitação, comparando com TODAS as línguas
+  function ndParse(raw, accepted) {
+    const g = foldText(raw);
+    const exact = ND_ALL.filter((l) => l.aliases.includes(g));
+    if (exact.length) return exact.find((l) => accepted.includes(l.name)) || exact[0];
+    let best = [], bestD = Infinity;
+    ND_ALL.forEach((l) => l.aliases.forEach((c) => {
+      const d = levenshtein(g, c);
+      if (d > (c.length <= 3 ? 0 : c.length <= 5 ? 1 : c.length <= 9 ? 2 : 3)) return;
+      if (d < bestD) { bestD = d; best = [l]; } else if (d === bestD) best.push(l);
+    }));
+    return best.find((l) => accepted.includes(l.name)) || best[0] || null;
+  }
+
+  function ndClue(guess, target) {
+    const [la1, lo1, f1, b1] = guess.geo, [la2, lo2, f2, b2] = target.geo;
+    const r = Math.PI / 180;
+    const h = Math.sin((la2 - la1) * r / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((lo2 - lo1) * r / 2) ** 2;
+    const km = 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
+    const dLon = ((lo2 - lo1 + 540) % 360) - 180;
+    const ang = (Math.atan2(dLon * Math.cos((la1 + la2) / 2 * r), la2 - la1) / r + 360) % 360;
+    const shown = km < 1000 ? Math.round(km / 50) * 50 : Math.round(km / 100) * 100;
+    const place = km < 100 ? nt("near") : nt("far", { km: shown.toLocaleString(L.htmlLang), dir: nt("dirs")[Math.round(ang / 45) % 8] });
+    const kin = f1 !== f2 ? nt("other") : b1 === b2 ? nt("branch") : nt("family");
+    return `${guess.label}: ${place} · ${kin}`;
+  }
+
+  const ND_KEY = "lobsterIsLobster_five";
+  const ND_INK = { 3: "#3f8a68", 2: "#A67C00", 1: "#C2587F", 0: "#9aa1ac" };
+  const ND_EMOJI = { 3: "🟩", 2: "🟨", 1: "🟧", 0: "⬜" };
+  let nd = null; // partida em andamento ou terminada: { n, w, langs, rounds, cur, active }
+  function ndSave() {
+    try { localStorage.setItem(ND_KEY, JSON.stringify({ n: nd.n, rounds: nd.rounds, cur: nd.cur })); } catch (e) { /* segue sem salvar */ }
+  }
+  function ndRead(n) {
+    try {
+      const d = JSON.parse(localStorage.getItem(ND_KEY) || "null");
+      if (d && d.n === n && Array.isArray(d.rounds)) return d;
+    } catch (e) { /* sem localStorage */ }
+    return null;
+  }
+  function ndStop() {
+    if (nd) nd.active = false;
+    document.body.classList.remove("nd");
+  }
+
+  // quem já fez o desafio de hoje na versão antiga (dia da troca) não joga de novo
+  function ndCanOpen() {
+    return !dailyDone(DAILY_LEVEL) || !!ndRead(dailyNumber()) || !!(nd && nd.n === dailyNumber());
+  }
+
+  function ndStart() {
+    finishAnalyticsRun("level_selection", true);
+    analyticsRun = null;
+    const n = dailyNumber();
+    const saved = ndRead(n) || (nd && nd.n === n ? nd : null);
+    clearIdleTimer();
+    gameToken++;
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+    nd = { n, w: dailyWord(n), langs: ndLangsForDay(n), rounds: saved ? saved.rounds : [], cur: saved ? saved.cur || [] : [], active: true };
+    gamePhase = "playing"; currentLevel = "medium"; currentWord = nd.w;
+    currentDailyNumber = n; totalRounds = nd.langs.length; gameEnding = false; isResolving = false;
+    document.body.classList.add("playing", "nd");
+    document.getElementById("levelDescCard").style.display = "none";
+    document.getElementById("levelPanelDetails").textContent = nt("panel");
+    document.getElementById("mobileMenuLevelInfo").textContent = nt("panel");
+    ["mobileLevelEnd", "mobileResults"].forEach((id) => document.getElementById(id).classList.remove("active"));
+    if (nd.rounds.length >= nd.langs.length) {
+      if (!readDays().includes(n)) markDailyDone("medium", n); // fechou a aba antes da tela final
+      ndResults();
+      return;
+    }
+    usesCountdown = false;
+    startTime = Date.now();
+    attemptsCount = 0;
+    challengeIndex = nd.rounds.length;
+    ndCount();
+    startAnalyticsRun("level_selection");
+    analyticsRun.properties.resumed = nd.rounds.length > 0 || nd.cur.length > 0;
+    if (IS_MOBILE) {
+      document.getElementById("mobileGame").classList.add("active");
+      ndRound();
+      return;
+    }
+    const spacer = document.getElementById("scrollSpacer");
+    if (spacer) spacer.style.display = "";
+    document.getElementById("gameClockWrap").classList.add("visible");
+    document.getElementById("bottomPanel").classList.add("visible");
+    const flow = document.getElementById("flow");
+    flow.innerHTML = "";
+    const my = gameToken;
+    typeSegments(newLine(flow), [
+      { text: capitalize(baseOf(nd.w)), className: "word", style: `color:${ENGLISH_COLOR}; font-weight:400` },
+      { text: t("firstTail", { base: baseOf(nd.w) }) }
+    ], () => { if (my === gameToken) ndRound(); });
+  }
+
+  // números que os eventos de análise leem: aqui não há inglês "de graça"
+  function ndCount() {
+    correctCount = nd.rounds.filter((r) => r.pts > 0).length;
+    missedCount = nd.rounds.length - correctCount;
+    remaining = nd.langs.slice(nd.rounds.length);
+  }
+  function ndScore() {
+    return {
+      points: nd.rounds.reduce((s, r) => s + r.pts, 0),
+      first_try_languages: nd.rounds.filter((r) => r.pts === 3).length
+    };
+  }
+
+  function ndRound() {
+    isResolving = false;
+    if (nd.rounds.length >= nd.langs.length) { ndFinish(); return; }
+    const my = gameToken;
+    const name = nd.langs[nd.rounds.length];
+    const word = WORDS[nd.w][name];
+    const canon = canonicalizeArabicScript(word.toLowerCase());
+    challengeIndex = nd.rounds.length + 1;
+    nd.target = ndByName(name);
+    nd.word = word;
+    nd.accepted = ALL_META.filter((l) => canonicalizeArabicScript(WORDS[nd.w][l.name].toLowerCase()) === canon).map((l) => l.name);
+    nd.notes = [];
+    const opening = () => {
+      if (challengeIndex === 1 && !nd.cur.length) ndNote(nt("intro"), true);
+      nd.cur.forEach((g, i) => ndShowMiss(ndByName(g), i + 1));
+    };
+    if (IS_MOBILE) {
+      mobileShowChallenge({ word });
+      opening();
+      return;
+    }
+    document.getElementById("gameClock").textContent = `${challengeIndex}/${totalRounds}`;
+    const line = newLine(document.getElementById("flow"));
+    currentLineEl = line;
+    typeSegments(line, [
+      { text: word, className: isNonLatin(word) ? "word non-latin" : "word" },
+      { text: t("connector", { base: baseOf(nd.w) }) }
+    ], () => {
+      if (my !== gameToken) return;
+      const attempts = document.createElement("span");
+      attempts.className = "attempts";
+      line.appendChild(attempts);
+      createBlankInput(line);
+      opening();
+      scrollToLine(line);
+    });
+  }
+
+  // avisos temporários (temp) somem no próximo palpite; as pistas ficam
+  function ndNote(text, temp) {
+    nd.notes = nd.notes.filter((x) => !x.temp);
+    nd.notes.push({ text, temp });
+    const box = IS_MOBILE ? document.getElementById("mobileGeoHint") : getHintBlock(currentLineEl);
+    box.querySelectorAll(".nd-note").forEach((e) => e.remove());
+    if (IS_MOBILE) box.textContent = "";
+    const skip = box.querySelector(".skip-hint");
+    nd.notes.forEach((x) => {
+      const d = document.createElement("div");
+      d.className = "geo-hint nd-note" + (x.temp ? " temp" : "");
+      d.textContent = x.text;
+      box.insertBefore(d, skip);
+    });
+    if (!IS_MOBILE && currentBlankInput) scrollToLine(currentBlankInput);
+  }
+
+  function ndShowMiss(g, count) {
+    if (!IS_MOBILE) {
+      const s = document.createElement("span");
+      s.className = "lang-wrong";
+      s.textContent = g.label;
+      currentLineEl.querySelector(".attempts").appendChild(s);
+    }
+    ndNote(ndClue(g, nd.target));
+    captureEvent("hint_shown", { hint_type: "distance", hint_index: count, round_number: challengeIndex });
+    if (count === 2) {
+      captureEvent("hint_shown", { hint_type: "cultural", hint_index: count, round_number: challengeIndex });
+      const hints = getCulturalHints(nd.target.name);
+      ndNote(nt("last", { hint: hints.length ? hints[nd.n % hints.length] : "" }).trim());
+    }
+  }
+
+  function ndClearInput() {
+    const input = currentBlankInput;
+    if (!input) return;
+    input.value = "";
+    if (IS_MOBILE) { mobileRenderBlank(""); document.getElementById("mobileTapHint").classList.remove("visible"); }
+    else input.dispatchEvent(new Event("input"));
+    input.focus();
+  }
+
+  function ndGuess(raw, source) {
+    const guess = raw.trim();
+    if (!guess || isResolving || !nd.target || (currentBlankInput && currentBlankInput.disabled)) return;
+    clearIdleTimer();
+    hasShownAnswerHint = true;
+    const info = { round_number: challengeIndex, prompt_language: nd.target.name, input_source: source };
+    if (SKIP_WORDS.includes(foldText(guess))) {
+      captureEvent("challenge_skipped", { ...info, wrong_attempts: nd.cur.length });
+      ndResolve(null);
+      return;
+    }
+    const g = ndParse(guess, nd.accepted);
+    // nome desconhecido ou repetido não gasta tentativa
+    if (!g) { captureEvent("answer_unrecognized", info); ndNote(nt("unknown"), true); ndClearInput(); return; }
+    if (nd.cur.includes(g.name)) { ndNote(nt("again"), true); ndClearInput(); return; }
+    const right = nd.accepted.includes(g.name);
+    attemptsCount++;
+    // nunca manda o que a pessoa digitou: só se acertou
+    captureEvent("answer_submitted", { ...info, attempt_number: nd.cur.length + 1, is_correct: right, matched_language: right ? g.name : null });
+    if (right) { ndResolve(g); return; }
+    nd.cur.push(g.name);
+    if (nd.cur.length >= 3) { ndResolve(null); return; }
+    ndSave();
+    ndShowMiss(g, nd.cur.length);
+    ndClearInput();
+  }
+
+  function ndResolve(match) {
+    isResolving = true;
+    const my = gameToken;
+    const pts = match ? 3 - nd.cur.length : 0;
+    const shown = match || nd.target;
+    const color = ND_INK[pts];
+    nd.rounds.push({ name: shown.name, word: nd.word, pts });
+    nd.cur = [];
+    ndCount();
+    ndSave();
+    if (IS_MOBILE) {
+      const blank = document.getElementById("mobileCardBlank");
+      blank.textContent = shown.label;
+      blank.className = "mobile-card-blank lang-correct";
+      blank.style.color = color;
+      const fb = document.getElementById("mobileCardFeedback");
+      fb.textContent = pts ? "+" + pts : "✗";
+      fb.style.color = color;
+      document.getElementById("mobileGeoHint").textContent = "";
+      document.getElementById("mobileTapHint").classList.remove("visible");
+      document.getElementById("mobileCardInput").value = "";
+    } else {
+      const hints = currentLineEl.querySelector(".hint-block");
+      if (hints) hints.remove();
+      fadeOutAndClear(currentLineEl.querySelector(".attempts"));
+      const wordEl = currentLineEl.querySelector(".word");
+      wordEl.style.color = color;
+      wordEl.style.fontWeight = "400";
+      const wrap = currentLineEl.querySelector(".blank-wrap");
+      const out = document.createElement("span");
+      out.className = "lang-correct";
+      out.style.color = color;
+      out.textContent = shown.label;
+      const p = document.createElement("span");
+      p.className = "nd-pts";
+      p.textContent = pts ? "+" + pts : "0";
+      out.appendChild(p);
+      wrap.replaceWith(out);
+    }
+    setTimeout(() => { if (my === gameToken) ndRound(); }, pts ? 900 : 1700);
+  }
+
+  function ndFinish() {
+    markDailyDone("medium", nd.n);
+    if (analyticsRun) Object.assign(analyticsRun.properties, ndScore());
+    finishAnalyticsRun("completed");
+    ndResults();
+  }
+
+  function ndShareText() {
+    const total = nd.rounds.reduce((s, r) => s + r.pts, 0);
+    return `Lobster is Lobster #${nd.n} · ${baseOf(nd.w)} · ${total}/${nd.langs.length * 3}\n` +
+      nd.rounds.map((r) => ND_EMOJI[r.pts]).join("") + "\n" + SHARE_URL;
+  }
+  async function ndShare(btn) {
+    const text = ndShareText();
+    const props = { channel: "five_button", level: "medium", daily: true, daily_number: nd.n, ...ndScore() };
+    captureEvent("result_share_requested", props);
+    if (IS_MOBILE && navigator.share) {
+      try {
+        await navigator.share({ text });
+        captureEvent("result_share_completed", { ...props, method: "native" });
+        return;
+      } catch (e) {
+        if (e.name === "AbortError") { captureEvent("result_share_cancelled", { ...props, reason: "cancelled" }); return; }
+      }
+    }
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      ta.remove();
+    }
+    captureEvent(ok ? "result_share_completed" : "result_share_failed", { ...props, method: "copy_text" });
+    if (ok) { btn.textContent = nt("copied"); setTimeout(() => { btn.textContent = nt("share"); }, 1800); }
+  }
+
+  function ndResults() {
+    nd.active = false;
+    nd.target = null;
+    clearIdleTimer();
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const max = nd.langs.length * 3;
+    const total = nd.rounds.reduce((s, r) => s + r.pts, 0);
+    const tier = RATING_WORDS[pickTier((total / max) * 100)];
+    const rate = tier[nd.n % tier.length];
+    const box = el("div", "nd-result");
+    const ev = el("div", "eval-word", rate.word);
+    ev.style.color = rate.color;
+    const num = el("div", "nd-total", String(total));
+    num.appendChild(el("span", "", `/${max}`));
+    const list = el("div", "nd-list");
+    nd.rounds.forEach((r) => {
+      const row = el("div", "nd-row");
+      row.appendChild(el("i", "nd-sq p" + r.pts));
+      row.appendChild(el("span", "nd-w" + (isNonLatin(r.word) ? " non-latin" : ""), r.word));
+      row.appendChild(el("span", "nd-l", ndByName(r.name).label));
+      list.appendChild(row);
+    });
+    const share = el("button", "nd-share", nt("share"));
+    share.type = "button";
+    share.addEventListener("click", () => ndShare(share));
+    const free = el("a", "free-link", t("open.free") + " ›");
+    free.href = "#";
+    free.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); ndFree(); });
+    box.append(ev, num, list);
+    const st = currentStreak();
+    if (st > 1) box.appendChild(el("div", "nd-streak", nt("streak", { n: st })));
+    box.append(share, free);
+
+    if (IS_MOBILE) {
+      document.getElementById("mobileGame").classList.remove("active");
+      mobileBlurInputSilently(document.getElementById("mobileCardInput"));
+      const host = document.getElementById("mobileResults");
+      host.innerHTML = "";
+      host.appendChild(box);
+      host.classList.add("active");
+      return;
+    }
+    if (currentBlankInput) currentBlankInput.disabled = true;
+    document.getElementById("gameClockWrap").classList.remove("visible");
+    document.getElementById("bottomPanel").classList.remove("visible");
+    const block = el("div", "results-block");
+    block.appendChild(box);
+    document.getElementById("flow").appendChild(block);
+    scrollResultsToTop(block);
+  }
+
+  function ndFree() {
+    ndStop();
+    if (IS_MOBILE) {
+      document.getElementById("mobileResults").classList.remove("active");
+      mobileShowLevelEnd(true);
+      document.getElementById("mobileModeBox").style.display = "none";
+      document.getElementById("mobileLevelsBox").style.display = "";
+      return;
+    }
+    const flow = document.getElementById("flow");
+    flow.innerHTML = "";
+    freePlayShown = true;
+    showFreePlayLevels(flow);
+  }
+
   try {
     dailyNoticeActive = hasSeenTutorial() && localStorage.getItem(NOTICE_KEY) !== "1";
   } catch (e) { dailyNoticeActive = false; }
-  if (!hasSeenTutorial() && isExternalReferral()) {
+  if (!hasSeenTutorial() && (IS_FIVE || isExternalReferral())) { // o desafio novo se explica na 1ª rodada
     referralSkip = true;
     markTutorialSeen();
   }
