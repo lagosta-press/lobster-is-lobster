@@ -71,6 +71,7 @@
             try {
                 if (e && e.properties) {
                     e.properties.challenge_variant = window.__lobsterVariantTag;
+                    e.properties.challenge_rev = 2; // 2 = aceita países e "não sei" (29/12)
                     if (e.properties.layout === undefined) e.properties.layout = window.innerWidth <= 700 ? 'mobile' : 'desktop';
                     if (e.properties.language === undefined && window.__lobsterLang) e.properties.language = window.__lobsterLang;
                 }
@@ -5493,19 +5494,24 @@
     ["Tatar","Tártaro",[],55.8,49.1,"tk",""],["Turkmen","Turcomeno",[],38.0,58.4,"tk",""],["Tajik","Tajique",[],38.6,68.8,"ie","ira"],
     ["Assamese","Assamês",[],26.1,91.7,"ie","ind"],["Sanskrit","Sânscrito",[],28.6,77.2,"ie","ind"],["Tigrinya","Tigrínia",[],15.3,38.9,"aa","sem"],
     ["Wolof","Wolof",["uolofe"],14.7,-17.4,"nc","wol"],["Quechua","Quéchua",[],-13.5,-72.0,"qu",""],["Guarani","Guarani",[],-25.3,-57.6,"tu",""],
+    ["Twi","Twi",["akan"],6.7,-1.6,"nc","kwa"],["Lingala","Lingala",[],-4.3,15.3,"nc","ban"],["Tswana","Tswana",["setswana"],-24.7,25.9,"nc","ban"],
+    ["Luganda","Luganda",["ganda"],0.3,32.6,"nc","ban"],["Oromo","Oromo",[],9.0,40.5,"aa","cus"],["Kashmiri","Caxemira",["kashmir"],34.1,74.8,"ie","ind"],
+    ["Balinese","Balinês",["bali"],-8.4,115.2,"an","bal"],["Tongan","Tonganês",["tonga"],-21.1,-175.2,"an","pol"],["Fijian","Fijiano",["fiji"],-18.1,178.4,"an","fij"],
+    ["Navajo","Navajo",[],36.1,-109.6,"na",""],["Inuktitut","Inuktitut",["inuit","eskimo"],63.7,-68.5,"es",""],["Sami","Sami",["lapp"],69.0,23.0,"ur","sam"],
+    ["Aramaic","Aramaico",[],33.8,36.6,"aa","sem"],["Occitan","Occitano",[],43.6,1.4,"ie","rom"],
     ["English","Inglês",["english"],51.5,-0.1,"ie","ger"],["Portuguese","Português",["portuguese"],38.7,-9.1,"ie","rom"]
   ];
   const ND_TXT = {
     en: {
       sub: "5 languages, the same for everyone", panel: "5 languages · 3 tries each", intro: "which language is it? you get 3 tries. a miss tells you how far off you are.",
-      last: "last try. {hint}", again: "you already tried that one", unknown: "I don't know that language, try another name",
+      last: "last try. {hint}", again: "you already tried that one", unknown: "I don't know that language. try another name", broad: "that could be more than one language. which one?",
       near: "less than 100 km off", far: "go {km} km {dir}", branch: "close relative", family: "same family", other: "another family",
       dirs: ["north","northeast","east","southeast","south","southwest","west","northwest"],
       pts: "points", streak: "{n} days in a row", share: "Share", copied: "Copied!"
     },
     pt: {
       sub: "5 idiomas, iguais para todo mundo", panel: "5 idiomas · 3 tentativas em cada", intro: "que idioma é este? você tem 3 tentativas. o erro mostra a que distância você está.",
-      last: "última tentativa. {hint}", again: "esse você já tentou", unknown: "não conheço esse idioma, tente outro nome",
+      last: "última tentativa. {hint}", again: "esse você já tentou", unknown: "não conheço esse idioma. tente outro nome", broad: "aí pode ser mais de um idioma. qual deles?",
       near: "a menos de 100 km", far: "siga {km} km para {dir}", branch: "parente próximo", family: "mesma família", other: "outra família",
       dirs: ["o norte","nordeste","leste","sudeste","o sul","sudoeste","oeste","noroeste"],
       pts: "pontos", streak: "{n} dias seguidos", share: "Compartilhar", copied: "Copiado!"
@@ -5523,6 +5529,42 @@
     ND_ALL.push({ name: x[0], label: label.toLowerCase(), aliases: [x[0], x[1], ...x[2]].map(foldText), geo: x.slice(3) });
   });
   const ndByName = (name) => ND_ALL.find((l) => l.name === name);
+
+  // países, povos e apelidos que apontam para UM idioma (sem acento; en e pt).
+  // Vale para qualquer rodada: não depende da resposta certa.
+  const ND_PLACES = {
+    "Mandarin Chinese": "china,mandarin china,taiwan,taiwanese,taiwanes,simplified chinese,traditional chinese,chines simplificado",
+    "Cantonese": "hong kong,hongkong", "Japanese": "japan,japao", "Korean": "korea,south korea,north korea,south korean,north korean,coreia,coreia do sul,coreia do norte,sul coreano,norte coreano",
+    "Mongolian": "mongolia", "Tibetan": "tibet", "Hindi": "hindu", "Bengali": "bangladesh,bangladeshi,bengal", "Urdu": "", "Nepali": "nepal", "Sinhala": "sri lanka,sri lankan,srilanka,srilankan,singhalese,sinhalese,singalese,ceylon,cingales,singales",
+    "Punjabi": "punjab,panjabi", "Gujarati": "gujarat", "Malayalam": "kerala", "Tamil": "tamil nadu", "Sanskrit": "",
+    "Indonesian": "indonesia,bahasa,bahasa indonesia", "Malay": "malaysia,malasia,bahasa melayu", "Javanese": "java", "Filipino": "philippines,philippine,filipinas,filipina,filipine,pilipino,phillipines,philipines",
+    "Vietnamese": "vietnam,vietna", "Thai": "thailand,tailandia", "Khmer": "cambodia,camboja,cambodja", "Lao": "laos", "Burmese": "burma,myanmar,birmania",
+    "Persian": "iran,persia,dari,farsi persian", "Standard Arabic": "arab,arabia,arabe,saudi,saudi arabia,saudi arabian,egypt,egyptian,morocco,moroccan,iraq,iraqi,syria,syrian,lebanon,lebanese,jordan,jordanian,yemen,yemeni,algeria,algerian,tunisia,tunisian,libya,libyan,palestine,palestinian,kuwait,qatar,oman,dubai,uae,emirates,arabia saudita,saudita,egito,egipcio,marrocos,marroquino,iraque,iraquiano,siria,sirio,libano,libanes,jordania,iemen,argelia,argelino,palestina,palestino,catar,emirados arabes",
+    "Hebrew": "israel,israeli,israelense,jewish,judeu", "Kurdish": "kurdistan,curdistao", "Turkish": "turkey,turkiye,turquia", "Azerbaijani": "azerbaijan,azerbaijao", "Uzbek": "uzbequistao", "Kazakh": "cazaquistao", "Kyrgyz": "quirguistao", "Turkmen": "turkmenistan,turcomenistao", "Tajik": "tajikistan,tajiquistao",
+    "Georgian": "georgia", "Armenian": "armenia",
+    "Swahili": "kenya,kenyan,tanzania,tanzanian,kiswahili,quenia,queniano,tanzaniano", "Amharic": "ethiopia,ethiopian,etiopia,etiope", "Somali": "somalia,somalian,somaliano", "Zulu": "isizulu", "Xhosa": "isixhosa", "Kinyarwanda": "rwanda,ruanda,ruandes", "Shona": "zimbabwe,zimbabwean,zimbabue", "Sesotho": "lesotho,lesoto", "Chichewa": "malawi,malawian", "Malagasy": "madagascar", "Wolof": "senegal,senegalese,senegales",
+    "Spanish": "spain,espanha,castilian,castellano,castelhano,mexico,mexican,mexicano,argentina,argentinian,argentino,colombia,colombian,colombiano,chile,chilean,chileno,venezuela,venezuelan,cuba,cuban,cubano,puerto rico,puerto rican,ecuador,equador,uruguay,uruguai,guatemala,honduras,costa rica,dominican republic",
+    "Portuguese": "portugal,brazil,brazilian,brasil,brasileiro,angola", "French": "france,franca", "Italian": "italy,italia", "Romanian": "romania,romenia,moldova,moldovan,moldavia,moldavo", "Catalan": "catalonia,catalunha", "Galician": "galicia,galiza", "Corsican": "corsica,corsega", "Latin": "ancient roman",
+    "German": "germany,alemanha,austria,austrian,austriaco,deutsch", "Dutch": "netherlands,the netherlands,holland,holanda,paises baixos,flemish,flamengo", "Danish": "denmark,dinamarca", "Norwegian": "norway,noruega", "Swedish": "sweden,suecia", "Icelandic": "iceland,islandia", "Luxembourgish": "luxembourg,luxemburgo", "Frisian": "friesland,frisia", "Faroese": "faroe,faroe islands",
+    "English": "england,inglaterra,uk,british,britain,great britain,britanico,usa,united states,america,american,americano,estados unidos,australia,australian,australiano",
+    "Russian": "russia", "Ukrainian": "ukraine,ucrania", "Polish": "poland,polonia", "Czech": "czechia,czech republic,republica tcheca,tchequia,czechoslovakian", "Slovak": "slovakia,slovakian,eslovaquia", "Slovenian": "slovenia,eslovenia", "Croatian": "croatia,croacia", "Serbian": "serbia,servia", "Bosnian": "bosnia", "Bulgarian": "bulgaria", "Macedonian": "macedonia,north macedonia", "Belarusian": "belarus,bielorrussia",
+    "Greek": "greece,grecia", "Albanian": "albania,kosovo", "Hungarian": "hungary,hungria,magyar", "Finnish": "finland,finlandia", "Estonian": "estonia", "Latvian": "latvia,letonia", "Lithuanian": "lithuania,lituania", "Maltese": "malta", "Basque": "basque country,euskera,pais basco",
+    "Irish": "ireland,irlanda", "Welsh": "wales,pais de gales", "Scottish Gaelic": "scotland,scottish,escocia,escoces", "Hawaiian": "hawaii,havai", "Samoan": "samoa", "Haitian Creole": "haiti,creole,kreyol", "Guarani": "paraguay,paraguai"
+  };
+  // lugares e grupos com mais de um idioma possível: pede um nome específico
+  const ND_BROAD = "india,indian,indiano,indiana,pakistan,pakistani,paquistao,paquistanes,afghanistan,afghan,afghani,afeganistao,afegao,africa,african,africano,south africa,south african,africa do sul,sul africano,nigeria,nigerian,nigeriano,ghana,ghanaian,gana,uganda,ugandan,cameroon,congo,mali,asia,asian,asiatico,south asian,southeast asian,middle east,middle eastern,oriente medio,europe,european,europa,europeu,eastern european,scandinavian,scandinavia,escandinavo,escandinavia,nordic,nordico,slavic,slavonic,eslavo,balkan,balkans,balcas,baltic,baltico,germanic,germanico,romance,celtic,celta,semitic,turkic,cyrillic,cirilico,latin american,latino,latina,south american,america latina,switzerland,swiss,suica,suico,belgium,belgian,belgica,belga,canada,canadian,canadense,singapore,singaporean,singapura,new zealand,nova zelandia,polynesian,polinesio,polynesia,pacific islander,native american,indigenous,indigena,serbo-croatian,serbo croatian,serbocroatian,servo-croata,yugoslavian,yugoslav,iugoslavo".split(",");
+  const ND_DUNNO = ["idk","i dont know","dont know","dunno","i dunno","no idea","i have no idea","no clue","not sure","im not sure","give up","i give up","pass","skip this","nao sei","sei la","nao faco ideia","sem ideia","nem ideia","desisto","passo","pula","ns","nsei"];
+  Object.entries(ND_PLACES).forEach(([name, list]) => {
+    const l = ndByName(name);
+    if (l) l.places = list.split(",").map(foldText).filter((x) => x && !l.aliases.includes(x));
+  });
+  ND_ALL.push({ name: "*", broad: true, aliases: [], places: ND_BROAD.map(foldText) });
+  // tira pontuação e palavras em volta: "is it spanish?" -> "spanish"
+  function ndClean(raw) {
+    return foldText(raw).replace(/['’]/g, "").replace(/[?!.,;:"“”()]/g, " ").replace(/\s+/g, " ").trim()
+      .replace(/^(i think its|i think it is|i think|i guess|is it|its|it is|maybe|probably|acho que e|acho que|sera que e|sera|talvez|lingua|idioma) /, "")
+      .replace(/ (language|lingua|idioma)$/, "").trim();
+  }
 
   // da mais reconhecida à mais difícil, pela taxa de acerto de primeira no
   // nível médio (PostHog, 29/11 a 29/12). Uma língua de cada degrau por dia.
@@ -5551,16 +5593,20 @@
   // nome digitado -> língua. Nome exato sempre ganha; só depois vem a
   // tolerância a erro de digitação, comparando com TODAS as línguas
   function ndParse(raw, accepted) {
-    const g = foldText(raw);
+    const g = ndClean(raw);
     const exact = ND_ALL.filter((l) => l.aliases.includes(g));
     if (exact.length) return exact.find((l) => accepted.includes(l.name)) || exact[0];
+    const place = ND_ALL.find((l) => l.places && l.places.includes(g));
+    if (place) return place;
     let best = [], bestD = Infinity;
     ND_ALL.forEach((l) => l.aliases.forEach((c) => {
       const d = levenshtein(g, c);
       if (d > (c.length <= 3 ? 0 : c.length <= 5 ? 1 : c.length <= 9 ? 2 : 3)) return;
       if (d < bestD) { bestD = d; best = [l]; } else if (d === bestD) best.push(l);
     }));
-    return best.find((l) => accepted.includes(l.name)) || best[0] || null;
+    if (best.length) return best.find((l) => accepted.includes(l.name)) || best[0];
+    // só se nada parece um idioma: país com uma letra errada
+    return ND_ALL.find((l) => l.places && l.places.some((c) => c.length >= 5 && levenshtein(g, c) <= 1)) || null;
   }
 
   function ndClue(guess, target) {
@@ -5746,14 +5792,20 @@
     clearIdleTimer();
     hasShownAnswerHint = true;
     const info = { round_number: challengeIndex, prompt_language: nd.target.name, input_source: source };
-    if (SKIP_WORDS.includes(foldText(guess))) {
-      captureEvent("challenge_skipped", { ...info, wrong_attempts: nd.cur.length });
+    const dunno = ND_DUNNO.includes(ndClean(guess));
+    if (dunno || SKIP_WORDS.includes(ndClean(guess))) {
+      captureEvent("challenge_skipped", { ...info, wrong_attempts: nd.cur.length, dont_know: dunno });
       ndResolve(null);
       return;
     }
     const g = ndParse(guess, nd.accepted);
     // nome desconhecido ou repetido não gasta tentativa
-    if (!g) { captureEvent("answer_unrecognized", info); ndNote(nt("unknown"), true); ndClearInput(); return; }
+    if (!g || g.broad) {
+      captureEvent("answer_unrecognized", { ...info, reason: g ? "broad" : "unknown" });
+      ndNote(nt(g ? "broad" : "unknown"), true);
+      ndClearInput();
+      return;
+    }
     if (nd.cur.includes(g.name)) { ndNote(nt("again"), true); ndClearInput(); return; }
     const right = nd.accepted.includes(g.name);
     attemptsCount++;
